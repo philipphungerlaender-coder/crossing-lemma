@@ -5,7 +5,7 @@
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,booktabs}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={A crossing lemma with constant 2/27},pdfauthor={Philipp Hungerländer},pdfkeywords={crossing number, crossing lemma, bipartite graph, k-planar graph, Zarankiewicz, Lean 4, formal proof}}
+\hypersetup{pdftitle={A crossing lemma with constant 2/27},pdfauthor={Philipp Hungerländer},pdfkeywords={crossing number, crossing lemma, bipartite graph, k-planar graph, Zarankiewicz, complete bipartite graph minus an edge, Lean 4, formal proof}}
 \newcommand{\R}{\mathbb R}
 \newcommand{\file}[1]{\texttt{#1}}
 \DeclareMathOperator{\crn}{cr}\DeclareMathOperator{\rank}{rank}
@@ -17,11 +17,11 @@
 \normalsize \texttt{philipp.hungerlaender@aau.at}\\[4pt]
 \normalsize Anexia Holding GmbH, Klagenfurt, Austria\\
 \normalsize \texttt{phungerlaender@anexia.com}}
-\date{27 December 2026}
+\date{Version 2, 27 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-\noindent We prove that every graph with $n$ vertices and $e\ge2n$ edges has crossing number at least $\frac2{27}\cdot\frac{(e-2n)^3}{n^2}-\frac e2$. So the constant in the crossing lemma is at least $\frac2{27}=\frac1{13.5}$. The best constant so far was $\frac1{27.3}$, and it is known that the constant must be smaller than $\frac8{9\pi^2}\approx\frac1{11.1}$. The bound follows from a family of inequalities for bipartite graphs that contains both Euler's bound and the Zarankiewicz conjecture. For bipartite graphs with $N$ vertices it gives the constant $\frac4{27}$, where the best constant so far was $\frac1{16.5}$. The proof is a variation of OpenAI's proof of the Zarankiewicz conjecture from September 2026. The results are proved formally in Lean~4.
+\noindent We prove that every graph with $n$ vertices and $e\ge2n$ edges has crossing number at least $\frac2{27}\cdot\frac{(e-2n)^3}{n^2}-\frac e2$. So the crossing lemma holds with every constant $c<\frac2{27}=\frac1{13.5}$ if $\frac en$ is sufficiently large. The best constants so far were $\frac1{27.3}$ and, in a recent preprint, $\frac1{26.42}$. It is known that the constant must be smaller than $\frac8{9\pi^2}\approx\frac1{11.1}$. The bound follows from a family of inequalities for bipartite graphs that contains both Euler's bound and the Zarankiewicz conjecture. For bipartite graphs with $N$ vertices it gives every constant below $\frac4{27}$, where the best constants so far were $\frac1{16.5}$ and, in a recent preprint, $\frac1{15.723}$. It also gives the crossing number of $K_{m,n}$ without one edge for all $m$ and~$n$, which was conjectured by Chia and Lee. The proof is a variation of OpenAI's recent proof of the Zarankiewicz conjecture. The results are proved formally in Lean~4.
 \end{abstract}
 
 \section{Introduction}
@@ -41,11 +41,16 @@ $1/31.1\approx0.0322$ & Pach, Radoi\v ci\'c, Tardos and T\'oth 2006 \cite{PRTT} 
 $1/29\approx0.0345$ & Ackerman 2019 \cite{A} & $6.95\,n$\\
 $1/27.48\approx0.0364$ & B\"ungener and Kaufmann 2025 \cite{BK} & $6.77\,n$\\
 $1/27.3\approx0.0366$ & B\"ungener, Franz, Kaufmann and Pfister 2026 \cite{BFKP} & $7.39\,n$\\
-$2/27\approx0.0741$ & Corollary~\ref{cub}, up to a term of lower order & $2\,n$\\
+$1/26.42\approx0.0379$ & Uyar 2026 \cite{U1}, preprint & $772\,n$\\
+\midrule
+$1/15\approx0.0667$ & Corollary~\ref{cub} & $59.2\,n$\\
+every $c<2/27\approx0.0741$ & Corollary~\ref{cub} & $c'(c)\,n$\\
 \bottomrule
 \end{tabular}
 \caption{Constants in the crossing lemma.}\label{tab}
 \end{table}
+The last two lines are our result: it gives every constant $c<\frac2{27}$, but $c'$ depends on~$c$.
+
 On the other hand, there are graphs with $n\ll e\ll n^2$ and only $\bigl(\frac8{9\pi^2}+o(1)\bigr)\frac{e^3}{n^2}$ crossings~\cite{PT,PRTT}, see also~\cite{CSSW}. Here $\frac8{9\pi^2}\approx0.0901$. (The number $\frac{16}{27\pi^2}\approx0.06$ in~\cite{PT} was corrected in~\cite{PRTT}.) Lepsveridze and Sol\'e-Pi~\cite{LS} recently showed that $\frac8{9\pi^2}$ is not the best possible constant either.
 
 We start with bipartite graphs.
@@ -55,60 +60,63 @@ Let $G$ be a bipartite graph with classes of size $m$ and $n$ and with $e$ edges
 \crn(G)\ \ge\ pq\,\bigl(e-(q+1)m-(p+1)n+(p+1)(q+1)\bigr).
 \end{equation}
 \end{theorem}
-For $p=q=1$ this is $\crn(G)\ge e-2(m+n)+4$, which follows from Euler's formula. For $G=K_{m,n}$ the right-hand side is $p(m-1-p)\,q(n-1-q)$, and $p=\lfloor\frac{m-1}2\rfloor$, $q=\lfloor\frac{n-1}2\rfloor$ give the Zarankiewicz number $\lfloor\frac m2\rfloor\lfloor\frac{m-1}2\rfloor\lfloor\frac n2\rfloor\lfloor\frac{n-1}2\rfloor$. So Theorem~\ref{bip} contains the Zarankiewicz conjecture, which was proved by OpenAI~\cite{OAI} in September 2026.
+For $p=q=1$ this is $\crn(G)\ge e-2(m+n)+4$, which follows from Euler's formula. For $G=K_{m,n}$ the right-hand side is $p(m-1-p)\,q(n-1-q)$, and $p=\lfloor\frac{m-1}2\rfloor$, $q=\lfloor\frac{n-1}2\rfloor$ give the Zarankiewicz number $\lfloor\frac m2\rfloor\lfloor\frac{m-1}2\rfloor\lfloor\frac n2\rfloor\lfloor\frac{n-1}2\rfloor$. So Theorem~\ref{bip} contains the Zarankiewicz conjecture, which was recently proved by OpenAI~\cite{OAI}. It is also sharp for $K_{m,n}$ without one edge, see Section~\ref{sec:edge}.
 
 If we choose $p$ and $q$ close to $\frac{e-m-n}{3n}$ and $\frac{e-m-n}{3m}$, we get a crossing lemma for bipartite graphs.
 \begin{corollary}\label{cubbip}
-Every bipartite graph with classes of size $m$ and $n$ and with $e\ge m+n$ edges satisfies
+Every bipartite graph with classes of size $m\ge1$ and $n\ge1$ and with $e\ge m+n$ edges satisfies
 \[
 \crn(G)\ \ge\ \frac{(e-m-n)^3}{27\,mn}-\frac{m^2+mn+n^2}{12\,mn}\,(e-m-n)-\frac{m+n}8 .
 \]
 \end{corollary}
-So a bipartite graph with $N$ vertices has at least $\bigl(\frac4{27}-o(1)\bigr)\frac{e^3}{N^2}$ crossings if $\frac em$ and $\frac en$ tend to infinity and $\frac mn$ and $\frac nm$ are bounded. The best constant so far was $\frac{1024}{16875}\approx\frac1{16.5}$~\cite{BP}.
+So a bipartite graph with $N=m+n$ vertices has at least $\bigl(\frac4{27}-o(1)\bigr)\frac{e^3}{N^2}$ crossings if $\frac eN$ tends to infinity. The best constants so far were $\frac{1024}{16875}\approx\frac1{16.5}$~\cite{BP} and, in a recent preprint, $\frac1{15.723}$~\cite{U2}.
 
-For an arbitrary graph we take a random partition of the vertices into two classes and apply Theorem~\ref{bip} to the edges between the classes.
+For an arbitrary graph we take a random partition of the vertices into two classes and apply Theorem~\ref{bip} to the edges between the classes. Uyar~\cite[Section~3.1]{U2} used this step before to get a crossing lemma for all graphs from a linear bound for bipartite graphs, see also Alm\'asi and T\'oth~\cite[Theorem~1]{AT}.
 \begin{corollary}\label{gen}
 Let $G$ be a graph with $n$ vertices and $e$ edges. For all integers $p,q\ge0$ with $p+q<n$,
 \[
 \crn(G)\ \ge\ 2pq\,\bigl(e-(p+q+2)n+2(p+1)(q+1)\bigr).
 \]
 \end{corollary}
-For $G=K_n$ and $p=q\approx\frac n4$ the right-hand side is $\bigl(\frac1{64}+o(1)\bigr)n^4$, so the inequality is asymptotically sharp for complete graphs. With $p=q\approx\frac e{3n}$ we get the crossing lemma.
+For $p=q=1$ this is $\crn(G)\ge2e-8n+16$. This case was proved in~\cite{U2,AT}, even for the independent odd crossing number, which counts only the pairs of edges without a common endpoint that cross an odd number of times. For $G=K_n$ and $p=q\approx\frac n4$ the right-hand side is $\bigl(\frac1{64}+o(1)\bigr)n^4$, so the inequality is asymptotically sharp for complete graphs. With $p=q\approx\frac e{3n}$ we get the crossing lemma.
 \begin{corollary}\label{cub}
-Every graph with $n$ vertices and $e\ge2n$ edges satisfies
+Every graph with $n\ge1$ vertices and $e\ge2n$ edges satisfies
 \[
 \crn(G)\ \ge\ \frac2{27}\cdot\frac{(e-2n)^3}{n^2}-\frac e2 .
 \]
 \end{corollary}
-For $e\ge11.1\,n$ this is more than $\frac1{27.3}\cdot\frac{e^3}{n^2}$.
+The right-hand side is positive for $e\ge5.3\,n$, it is more than $\frac1{27.3}\cdot\frac{e^3}{n^2}$ for $e\ge11.1\,n$, and more than $\frac1{26.42}\cdot\frac{e^3}{n^2}$ for $e\ge11.5\,n$.
 
 The crossing lemma has many applications, and in some of them the constant matters. We give two examples. A graph is \emph{$k$-planar} if it has a drawing in which every edge has at most $k$ crossings.
 \begin{corollary}\label{kpl}
 Every $k$-planar graph with $n$ vertices has at most $\bigl(\frac{3\sqrt3}2\sqrt{k+1}+3\bigr)n$ edges.
 \end{corollary}
-So the number of edges is at most $(2.6\sqrt k+O(1))\,n$. The best bound for large $k$ so far was $3.7\sqrt k\,n$~\cite{BFKP}. If we connect all points of a slightly perturbed square grid that have at most a given distance, we get $k$-planar graphs with about $\frac\pi2\sqrt{\frac{3k}2}\,n\approx1.92\sqrt k\,n$ edges, see~\cite{PT,PRTT}.
+So the number of edges is at most $(2.6\sqrt k+O(1))\,n$. The best bound for large $k$ so far was $3.7\sqrt k\,n$~\cite{BFKP}, and the constant from~\cite{U1} would give $3.64\sqrt k\,n$. On the other hand, connect all points of a slightly perturbed square grid that have at most the distance~$d$, as in~\cite{PT}. Then every point has about $\pi d^2$ neighbours, and every edge has at most about $\frac23d^4$ crossings. For $k\to\infty$ and $\frac n{\sqrt k}\to\infty$ this gives $k$-planar graphs with $\bigl(\frac\pi2\sqrt{\frac32}-o(1)\bigr)\sqrt k\,n\approx1.92\sqrt k\,n$ edges.
+
 The second example is Sz\'ekely's proof~\cite{S} of the Szemer\'edi--Trotter theorem. With the new constant it shows that $m$ points and $n$ lines in the plane have at most
 \[
 \bigl(\tfrac{27}4\bigr)^{1/3}m^{2/3}n^{2/3}+O(m+n),\qquad\bigl(\tfrac{27}4\bigr)^{1/3}\approx1.89,
 \]
-incidences: the graph that connects consecutive points on every line has $e\ge I-n$ edges if there are $I$ incidences, and at most $\binom n2$ crossings.
+incidences: the graph that connects consecutive points on every line has $e\ge I-n$ edges if there are $I$ incidences, and at most $\binom n2$ crossings. With the constants $\frac1{29}$ from~\cite{A} and $\frac1{26.42}$ from~\cite{U1} the same proof gives the factors $2.44$ and $2.37$ instead of~$1.89$.
 
 \paragraph{About the proof.}
-We follow OpenAI's proof of the Zarankiewicz conjecture~\cite{OAI}. It uses the signed intersections of the edges and a bilinear form on families of polynomials. The rank of this form is bounded in two ways, by the topology of the plane and by the number of crossings. We change four things. The vertices of one class may have arbitrary neighbourhoods. The degree~$q$ of the polynomials is a free parameter. The inequality for subspaces at the end is used with another free parameter~$p$. And there is a new short proof that the form is nondegenerate at every vertex, for every order of its edges (Lemma~\ref{order}). The topological part is quoted from~\cite{OAI} (Lemma~\ref{pair}).
+We follow OpenAI's proof of the Zarankiewicz conjecture~\cite{OAI}. It uses the signed intersections of the edges and a bilinear form on families of polynomials. The rank of this form is bounded in two ways, by the topology of the plane and by the number of crossings. We change four things. The vertices of one class may have arbitrary neighbourhoods. The degree~$q$ of the polynomials is a free parameter. The inequality for subspaces at the end is used with another free parameter~$p$. And there is a new short proof that the form is nondegenerate at every vertex, for every order of its edges (Lemma~\ref{order}); for vertices of degree $2q+1$ this is shown in~\cite[Lemma~4.2]{OAI}. The topological part is quoted from~\cite{OAIn} (Lemma~\ref{pair}). The step from bipartite graphs to all graphs is the random partition from~\cite{U2}.
+
+\paragraph{Related work.} Balko~\cite{B} and Salazar~\cite{Sa} explain OpenAI's proof for complete graphs. Schaefer and \v Stefankovi\v c~\cite{SS} extended OpenAI's proofs to the independent odd crossing number, and Sadhu~\cite{Sd} determined the crossing number of a complete graph without a matching or without a Hamiltonian cycle.
 
 Theorem~\ref{bip} and all corollaries are proved formally in Lean, see Section~\ref{sec:lean}. The application to incidences and the remarks in Section~\ref{sec:rem} are not part of the formal proof.
 
 \section{Bipartite graphs}
-In this section we prove Theorem~\ref{bip}. Let $G$ be a bipartite graph with classes $A$ and $B$, $|A|=m$, $|B|=n$, and with the edge set~$E$, $|E|=e$. For $p=0$ or $q=0$ there is nothing to show, so let $p,q\ge1$. The inequality does not change if we exchange the two classes and $p$ and~$q$. So we may assume $q<n$.
+In this section we prove Theorem~\ref{bip}. Let $G$ be a bipartite graph with classes $A$ and $B$, $|A|=m$, $|B|=n$, and with the edge set~$E$, $|E|=e$. For $p=0$ or $q=0$ there is nothing to show, so let $p,q\ge1$. The inequality does not change if we exchange the two classes and $p$ and~$q$. So we may assume $q<n$. We need this only in Lemma~\ref{rank}, and $p\ge m$ is allowed.
 
 \subsection{Signed intersections}
 We take a drawing of $G$ with $\crn(G)$ crossings. As usual, we may assume that the edges are polygonal arcs, that edges with a common endpoint do not cross, and that no three edges cross in the same point. We orient every edge from $A$ to~$B$. For two edges $f,g$ without a common endpoint let $J(f,g)$ be the number of their crossings, counted with signs: a crossing counts $+1$ if $g$ crosses $f$ from the right to the left, and $-1$ otherwise. At every vertex $v$ we choose a gap between two consecutive edges. If we go around $v$ counterclockwise and start in this gap, we get a linear order of the edges at~$v$. If $f$ and $g$ have the common endpoint~$v$, let $J(f,g)=\frac12$ if $f$ comes before $g$ in this order and $J(f,g)=-\frac12$ if $g$ comes before~$f$. Finally let $J(f,f)=0$.
 
-A \emph{cycle} is a function $z:E\to\R$ such that the sum of $z(f)$ over all edges $f$ at $v$ is $0$ for every vertex~$v$.
-\begin{lemma}[Cycle pairing \cite{OAI}]\label{pair}
+A \emph{cycle} is a function $z:E\to\R$ such that the sum of $z(f)$ over all edges $f$ at $v$ is $0$ for every vertex~$v$. This is the usual definition, because all edges are oriented from $A$ to~$B$.
+\begin{lemma}[Cycle pairing {\cite[Lemma~2.1]{OAIn}}]\label{pair}
 For any two cycles $z$ and $z'$ we have $\sum_{f,g\in E}J(f,g)\,z(f)\,z'(g)=0$.
 \end{lemma}
-The reason is that two closed curves in the plane that cross at finitely many points have the same number of positive and negative crossings. If two cycles of the graph have common vertices or edges, we can move one of them a little, and the values $\pm\frac12$ are the average over the two directions in which we can move it at a common vertex.
+For a proof see~\cite{OAIn}, and~\cite[Lemma~3.1]{OAI} for two simple cycles in a drawing of~$K_{m,n}$. The reason is that two closed curves in the plane that cross at finitely many points have the same number of positive and negative crossings. If two cycles of the graph have common vertices or edges, we can move one of them a little, and the values $\pm\frac12$ are the average over the two directions in which we can move it at a common vertex.
 
 \subsection{Families of polynomials}
 Let $x_b$ for $b\in B$ be distinct real numbers, and let $\Pi$ be the space of all real polynomials in one variable of degree less than~$q$. Let $W$ be the space of all families $w=(w_f)_{f\in E}$ of polynomials $w_f\in\Pi$ with
@@ -144,7 +152,7 @@ For every $j$ the sum of $(x_j-x_l)\,w_j(x_l)\,w'_l(x_j)$ over all $l$ is~$0$, b
 \[
 M_{aa}(w,w')=\sum_{j<l}(x_j-x_l)\,w_j(x_l)\,w'_l(x_j)=\sum_{l=1}^d\varphi_l(w'_l),\qquad\varphi_l(h)=\sum_{j<l}(x_j-x_l)\,w_j(x_l)\,h(x_j) .
 \]
-The $\varphi_l$ are linear functionals on~$\Pi$. By assumption $\sum_l\varphi_l(w'_l)=0$ whenever $\sum_lx_l^c\,w'_l=0$ for $0\le c\le q$. So there are functionals $g_0,\dots,g_q$ on $\Pi$ with $\varphi_l=\sum_{c=0}^qx_l^c\,g_c$ for all~$l$. For $1\le l\le d+1$ and $h\in\Pi$ let
+The $\varphi_l$ are linear functionals on~$\Pi$. By assumption $\sum_l\varphi_l(w'_l)=0$ whenever $\sum_lx_l^c\,w'_l=0$ for $0\le c\le q$. So there are functionals $g_0,\dots,g_q$ on $\Pi$ with $\varphi_l=\sum_{c=0}^qx_l^c\,g_c$ for all~$l$. We will show that the following polynomials are all~$0$. For $1\le l\le d+1$ and $h\in\Pi$ let
 \[
 R_l(u,h)=\sum_{j<l}(x_j-u)\,w_j(u)\,h(x_j)-\sum_{c=0}^qu^c\,g_c(h).
 \]
@@ -197,7 +205,7 @@ Let $T=\{M(w):w\in W\}$, a space of functionals on~$W$. By Lemma~\ref{rank} its 
 \[
 U_a=\{M(w):w\in W_a\},\qquad V_a=\{\varphi\in T:\varphi(w')=0\text{ for all }w'\in W_a\} .
 \]
-By Lemma~\ref{order} we have $\dim U_a=\delta_a$ and $U_a\cap V_a=0$. For $a\ne a'$ the space $U_a\cap V_{a'}$ contains $M(w)$ for all $w\in W_a$ with $M_{aa'}(w,\cdot)=0$. By~\eqref{off} its dimension is at least $\delta_a-c(a,a')$. So Lemma~\ref{sub} gives
+By Lemma~\ref{order} the map $w\mapsto M(w)$ is injective on~$W_a$, so $\dim U_a=\delta_a$, and $U_a\cap V_a=0$. For $a\ne a'$ the space $U_a\cap V_{a'}$ contains $M(w)$ for all $w\in W_a$ with $M_{aa'}(w,\cdot)=0$. By~\eqref{off} its dimension is at least $\delta_a-c(a,a')$. So Lemma~\ref{sub} gives
 \[
 (m-1)\sum_{a\in A}\delta_a-\sum_{a\ne a'}c(a,a')\ \le\ (m-2p-1)\sum_{a\in A}\delta_a+p(p+1)\,t .
 \]
@@ -233,55 +241,97 @@ and $n\bigl(\frac y2+\frac12\bigr)=\frac{e-n}2\le\frac e2$.
 Let $e=(u+2)n$ and $s=\frac{3\sqrt3}2\sqrt{k+1}$, and suppose $u>s+1$. In a drawing with at most $k$ crossings on every edge there are at most $\frac{ke}2$ crossings, so Corollary~\ref{cub} gives $\frac2{27}u^3n\le\frac{(k+1)e}2$, that is, $u^3\le s^2(u+2)$. But for $u>s+1$ we have $u^3-s^2u=u(u-s)(u+s)>2s^2$.
 \end{proof}
 
+\section{Complete bipartite graphs without one edge}\label{sec:edge}
+Let $Z(m,n)=\lfloor\frac m2\rfloor\lfloor\frac{m-1}2\rfloor\lfloor\frac n2\rfloor\lfloor\frac{n-1}2\rfloor$ be the Zarankiewicz number.
+\begin{corollary}\label{edge}
+For all $m,n\ge1$ the crossing number of $K_{m,n}$ without one edge is
+\[
+Z(m,n)-\Bigl\lfloor\frac{m-1}2\Bigr\rfloor\Bigl\lfloor\frac{n-1}2\Bigr\rfloor .
+\]
+\end{corollary}
+This was conjectured by Chia and Lee~\cite{CL}. It was known if $\min(m,n)\le5$, see~\cite{HW,ST}, and for $m=n=6$~\cite{SSF}.
+\begin{proof}
+Let $p=\lfloor\frac{m-1}2\rfloor$ and $q=\lfloor\frac{n-1}2\rfloor$. Then $m-1-p=\lfloor\frac m2\rfloor$ and $n-1-q=\lfloor\frac n2\rfloor$. For $e=mn-1$ the right-hand side of~\eqref{main} is
+\[
+pq\,\bigl((m-1-p)(n-1-q)-1\bigr)=Z(m,n)-pq .
+\]
+For the upper bound we take Zarankiewicz's drawing of~$K_{m,n}$. The vertices of one class are on the $x$-axis, $\lfloor\frac m2\rfloor$ of them on one side of the origin and $\lceil\frac m2\rceil$ on the other side. The vertices of the other class are on the $y$-axis in the same way, and the edges are line segments. This drawing has $Z(m,n)$ crossings. We consider the quadrant between the two larger parts of the axes, with $\lceil\frac m2\rceil$ and $\lceil\frac n2\rceil$ vertices. Let $a$ be its vertex on the $x$-axis that is farthest from the origin, and let $b$ be its vertex on the $y$-axis that is closest to the origin. The edge $ab$ crosses $a'b'$ for all other vertices $a'$ and $b'$ on the two axes of this quadrant. These are $(\lceil\frac m2\rceil-1)(\lceil\frac n2\rceil-1)=pq$ crossings. So at most $Z(m,n)-pq$ crossings remain if we delete~$ab$, and it does not matter which edge of $K_{m,n}$ is missing.
+\end{proof}
+
 \section{Remarks}\label{sec:rem}
 \begin{enumerate}[leftmargin=*]
 \item Pach, Spencer and T\'oth~\cite{PST} proved that the smallest crossing number of a graph with $n$ vertices and $e$ edges is $(\kappa+o(1))\frac{e^3}{n^2}$ for $n\ll e\ll n^2$, with a constant $\kappa$ that is called the midrange crossing constant. So now we know
 \[
 0.0740<\tfrac2{27}\ \le\ \kappa\ <\ \tfrac8{9\pi^2}<0.0901 .
 \]
-The upper bound is from~\cite{LS}, the best lower bound so far was $\frac{648}{17689}\approx\frac1{27.3}$~\cite{BFKP}.
-\item The corresponding constant $\kappa'$ for bipartite graphs with $n$ vertices also exists~\cite{CRSW}. The random partition in the proof of Corollary~\ref{gen} turns a graph with $e$ edges and $c$ crossings into a bipartite graph with about $\frac e2$ edges and at most about $\frac c4$ crossings. So $\kappa'\le2\kappa$, and with Theorem~\ref{bip} we get $\frac4{27}\le\kappa'\le2\kappa$. We do not know whether $\kappa'=2\kappa$.
-\item The proof of Theorem~\ref{bip} uses only the number of pairs of edges without a common endpoint for which $J$ is not~$0$, for a drawing in which edges with a common endpoint do not cross. So the bounds also hold if we count the pairs of edges that cross instead of the crossings. If we replace $\R$ by an infinite field of characteristic~$2$ and $J$ by the parity of the number of crossings (and by $1$ or $0$ for two edges with a common endpoint, depending on their order), then the same proof gives the bounds for the number of pairs of edges that cross an odd number of times. Here two edges with a common endpoint may cross an even number of times. If they may cross arbitrarily, we do not know whether the bounds hold for arbitrary graphs. If crossings of edges with a common endpoint are allowed but not counted, the best constant in the crossing lemma so far is much smaller, see~\cite{AT}. For $K_{m,n}$ and $K_n$ Schaefer and \v Stefankovi\v c~\cite{SS} extended OpenAI's proofs to the independent odd crossing number, which is the smallest of these versions.
-\item All our calculations agree with the stronger inequality
+The upper bound is from~\cite{LS}. The best lower bounds so far were $\frac{648}{17689}\approx\frac1{27.3}$~\cite{BFKP} and, in a recent preprint, $\frac1{26.42}$~\cite{U1}.
+\item The corresponding constant $\kappa'$ for bipartite graphs with $N$ vertices also exists~\cite{CRSW}, and T\'oth~\cite{T} states the bounds $0.055\le\kappa'\le0.18$. The random partition in the proof of Corollary~\ref{gen} turns a graph with $e$ edges and $c$ crossings into a bipartite graph with about $\frac e2$ edges and at most about $\frac c4$ crossings. So $\kappa'\le2\kappa$, and with Corollary~\ref{cubbip} we get
+\[
+0.148<\tfrac4{27}\ \le\ \kappa'\ \le\ 2\kappa\ <\ \tfrac{16}{9\pi^2}<0.181 .
+\]
+In particular $\kappa'>\frac8{9\pi^2}>\kappa$, so the two constants are different. We do not know whether $\kappa'=2\kappa$.
+\item There are several versions of the crossing number, see~\cite{T}. The proof of Theorem~\ref{bip} uses only the number of pairs of edges without a common endpoint for which $J$ is not~$0$, for a drawing in which edges with a common endpoint do not cross. So all bounds also hold if we count the pairs of edges that cross instead of the crossings, that is, for the version $\mathrm{pcr}_+$ of the pair-crossing number. The best constants for $\mathrm{pcr}_+$ so far were $\frac1{34.2}$ for $e\ge6.75\,n$~\cite{AS} and, in a recent preprint, $\frac1{32.7}$~\cite{U2}.
+
+Now we replace $\R$ by an infinite field of characteristic~$2$. For two edges without a common endpoint let $J(f,g)$ be the parity of the number of their crossings. For two different edges with a common endpoint let $J(f,g)$ be $1$ if $f$ comes before $g$ and $0$ otherwise, and let $J(f,f)=1$. Then Lemma~\ref{pair} holds in this form~\cite[Section~3]{SS}. The values $J(f,f)$ do not matter for the form~$M$ because of the factor $x_b-x_{b'}$. In the proof of Lemma~\ref{order} we do not have to add anything, because $M_{aa}(w,w')$ is the sum over $j<l$ from the beginning. The rest of the proof does not change. So the bounds also hold for the number of pairs of edges that cross an odd number of times if two edges with a common endpoint always cross an even number of times. This is the version $\mathrm{ocr}_*$ of Karl and T\'oth~\cite{KT}, where the best constants so far were $\frac1{41.4}$ for $e\ge5.25\,n$~\cite{AT1} and, in a recent preprint, $\frac1{36.2}$~\cite{U2}.
+
+If edges with a common endpoint may cross arbitrarily, we do not know whether the bounds hold for arbitrary graphs. The best constant for these versions is $\frac1{35}$ for $e\ge77\,n$~\cite[Theorem~3]{AT}. For $K_{m,n}$ and $K_n$ Schaefer and \v Stefankovi\v c~\cite{SS} extended OpenAI's proofs to the independent odd crossing number, which is the smallest of all versions.
+\item It is an open question whether the stronger inequality
 \begin{equation}\label{conj}
 \crn(G)\ \ge\ \binom r2\Bigl(e-(r+1)n+\binom{r+2}2\Bigr)\qquad\bigl(2\le r\le\tfrac{n-1}2\bigr)
 \end{equation}
-for every graph with $n$ vertices and $e$ edges. For $r=2$ this is Euler's bound $e-3n+6$, and for $K_n$ and $r=\lfloor\frac{n-1}2\rfloor$ it is the Harary--Hill number, which was also proved by OpenAI~\cite{OAIn}. For drawings on two pages \eqref{conj} is proved in~\cite{H}. It gives the same constant $\frac2{27}$, but smaller terms of lower order.
+holds for every graph with $n$ vertices and $e$ edges. We have found no counterexample among the graphs with known crossing number. For $r=2$ this is Euler's bound $e-3n+6$. For $K_n$ and $r=\lfloor\frac{n-1}2\rfloor$ it is the Harary--Hill number, which was also proved by OpenAI~\cite{OAIn}. For $K_{2k}$ without a perfect matching and $r=k-1$ it is the crossing number determined by Sadhu~\cite{Sd}. For drawings on two pages \eqref{conj} follows if one adds the inequality for one page in~\cite[Theorem~2]{H} over the two pages. Corollary~\ref{gen} with $p+q\le\frac{n-3}2$ follows from~\eqref{conj} with $r=p+q+1$. So \eqref{conj} would give the same constant $\frac2{27}$, with smaller terms of lower order.
+\item Yang, Zheng, Lin and Xu~\cite{YZLX} study two more bipartite graphs for which Theorem~\ref{bip} is sharp. The first one is $K_{n,n}$ without a perfect matching. They have a drawing with $\lfloor\frac n2\rfloor\lfloor\frac{n-1}2\rfloor\lfloor\frac{n-2}2\rfloor\lfloor\frac{n-3}2\rfloor$ crossings~\cite[Theorem~2.1]{YZLX} and conjecture that this is the crossing number. For $n\ge2$ this follows from~\eqref{main} with $p=q=\lfloor\frac n2\rfloor-1$. The number is four times the crossing number of~$K_n$. The second graph is the direct product of $K_n$ with a path on three vertices. It has classes of size $n$ and $2n$ and $2n(n-1)$ edges. For even $n$ their drawing~\cite[Theorem~3.1]{YZLX} has $\frac14n(n-2)^2(n-3)$ crossings, and this is optimal by~\eqref{main} with $p=\frac n2-1$ and $q=n-2$.
 \end{enumerate}
 
 \section{The formal proof}\label{sec:lean}
-Theorem~\ref{bip} and all corollaries are proved in Lean~4 with the library Mathlib. The definitions of a graph, a drawing and the crossing number are the ones in OpenAI's formal proof~\cite{OAIn} for complete graphs: an edge is an injective continuous path between its endpoints that avoids all other vertices, two edges cross properly and only finitely often, no three edges cross in the same point, and the crossing number is the minimum of the number of crossing points over all such drawings. From the same source we use that there is an optimal drawing with polygonal edges in which edges with a common endpoint do not cross, the cycle pairing (Lemma~\ref{pair}) for an arbitrary graph, and the main step of the proof of Lemma~\ref{sub}. The other parts are new, about $2000$ lines. In Lean the inequality is proved for the edges between a set $S$ of vertices and its complement in an arbitrary graph, and then added over all sets~$S$.
+Theorem~\ref{bip} and all corollaries are proved in Lean~4 with the library Mathlib. The definitions of a graph, a drawing and the crossing number are the ones in OpenAI's formal proof~\cite{OAIn} for complete graphs: an edge is an injective continuous path between its endpoints that avoids all other vertices, two edges cross properly and only finitely often, no three edges cross in the same point, and the crossing number is the minimum of the number of crossing points over all such drawings. From the same source we use that there is an optimal drawing with polygonal edges in which edges with a common endpoint do not cross, the cycle pairing (Lemma~\ref{pair}) for an arbitrary graph, and the main step of the proof of Lemma~\ref{sub}. For Corollary~\ref{edge} we also use the drawing of $K_{m,n}$ from OpenAI's formal proof for complete bipartite graphs. The other parts are new, about $2200$ lines. In Lean the inequality is proved for the edges between a set $S$ of vertices and its complement in an arbitrary graph, and then added over all sets~$S$.
 
-The file \file{Challenge.lean} contains all definitions and the five statements. The proof uses only the three standard axioms of Lean. The program \file{comparator} confirms that the definitions and statements agree with \file{Challenge.lean}, and the proof was checked by the kernel of Lean and by the two independent kernels nanoda and con-ron. The project is available at \url{https://github.com/philipphungerlaender-coder/crossing-lemma}.
+The file \file{Challenge.lean} contains all definitions and the six statements. The proof uses only the three standard axioms of Lean. The program \file{comparator} compares the definitions and statements of the finished proof with \file{Challenge.lean} and checks the axioms. The proof itself was checked by the kernel of Lean and by nanoda and con-ron, two independent implementations of this kernel. The project is available at \url{https://github.com/philipphungerlaender-coder/crossing-lemma}.
 
 \section*{Tool and computational resource disclosure}
 This section follows the recommendation of the Leiden Declaration on Artificial Intelligence and Mathematics~\cite{LD}.
 
-\paragraph{Use of AI.} This work is the result of a cooperation between the author and a large language model, Claude (Anthropic), with Claude Opus~5.6 at the effort level Max. The author chose the research direction and decided on the steps of the work. The model was used substantially in all parts, that is, for the mathematical arguments, the formal proof, the literature search and the text. The starting point is the proof that was published by OpenAI~\cite{OAI}.
+\paragraph{Use of AI.} This work is the result of a cooperation between the author and a large language model, Claude (Anthropic), with Claude Opus~5.6 at the effort level Max. The author chose the research direction and decided on the steps of the work. The model was used substantially in all parts, that is, for the mathematical arguments, the formal proof, the literature search and the text. In a separate session Claude Fable~5.2 checked version~1. The starting point is the proof that was published by OpenAI~\cite{OAI}.
 
-\paragraph{Status of verification.} Theorem~\ref{bip} and all corollaries are proved formally in Lean~4. What remains to be checked by a human is that the definitions and statements in \file{Challenge.lean} describe the intended objects. The author has read them, with explanations by the model, and confirmed this. He has not yet checked the written proofs. The model has compared the statements about earlier work with the sources; of \cite{AT} it has seen only excerpts. The author assumes responsibility for all content.
+\paragraph{Status of verification.} Theorem~\ref{bip} and all corollaries are proved formally in Lean~4. What remains to be checked by a human is that the definitions and statements in \file{Challenge.lean} describe the intended objects. The author has read them, with explanations by the model, and confirmed this. He has not yet checked the written proofs. The model has compared the statements about earlier work with the sources or, where it had no access to them, with later papers that quote them. It has not checked the proofs in the preprints~\cite{U1,U2}. The author assumes responsibility for all content.
+
+\paragraph{Changes since version 1.} The comparison with earlier work is corrected and more complete. Version~1 did not mention the two preprints by Uyar~\cite{U1,U2}, which contain better constants than the ones that were called the best so far. The second preprint also uses the random partition of the vertices. The last lines of Table~\ref{tab} now say precisely what Corollary~\ref{cub} gives. Section~\ref{sec:edge} and the last remark in Section~\ref{sec:rem} are new. In the third remark the definition of $J$ in characteristic~$2$ is corrected, and in the fourth remark the inequality~\eqref{conj} is called an open question. Theorem~\ref{bip}, Corollaries~\ref{cubbip} to~\ref{kpl} and their proofs did not change.
 
 \paragraph{Software and resources.} Lean~4.34.1 with Mathlib, on virtual machines with two processor cores and 8~GB of memory each. Compiling the project takes about seven minutes.
 
 \begin{thebibliography}{99}\setlength{\itemsep}{2pt}
 \bibitem{A} E.~Ackerman, On topological graphs with at most four crossings per edge, \emph{Comput. Geom.} 85 (2019), 101574.
 \bibitem{ACNS} M.~Ajtai, V.~Chv\'atal, M.~M.~Newborn and E.~Szemer\'edi, Crossing-free subgraphs, \emph{Ann. Discrete Math.} 12 (1982), 9--12.
+\bibitem{AS} E.~Ackerman and M.~Schaefer, A crossing lemma for the pair-crossing number, \emph{Graph Drawing (GD 2014)}, LNCS 8871, 222--233.
+\bibitem{AT1} N.~Alm\'asi and G.~T\'oth, Improvement of the Crossing Lemma for the odd-crossing number, arXiv:2610.25465.
 \bibitem{AT} N.~Alm\'asi and G.~T\'oth, Improvement of the Crossing Lemma for independent crossings, arXiv:2612.35945.
+\bibitem{B} M.~Balko, Proof of the Harary--Hill conjecture: an exposition, arXiv:2610.34444.
 \bibitem{BFKP} A.~B\"ungener, J.~Franz, M.~Kaufmann and M.~Pfister, A first view on the density of 5-planar graphs, \emph{34th International Symposium on Graph Drawing and Network Visualization (GD 2026)}, LIPIcs 396, 33:1--33:17.
 \bibitem{BK} A.~B\"ungener and M.~Kaufmann, Improving the crossing lemma by characterizing dense 2-planar and 3-planar graphs, \emph{J. Graph Algorithms Appl.} 29(3) (2025), 143--174.
 \bibitem{BP} A.~B\"ungener and M.~Pfister, On the edge density of bipartite 3-planar and bipartite gap-planar graphs, \emph{GD 2024}, LIPIcs 320, 28:1--28:21.
+\bibitem{CL} G.~L.~Chia and C.~L.~Lee, Crossing numbers of nearly complete graphs and nearly complete bipartite graphs, \emph{Ars Combin.} 121 (2015), 437--446.
 \bibitem{CRSW} \'E.~Czabarka, J.~Reiswig, L.~A.~Sz\'ekely and Z.~Wang, Midrange crossing constants for graphs classes, arXiv:1811.08071.
-\bibitem{CSSW} \'E.~Czabarka, I.~Singgih, L.~A.~Sz\'ekely and Z.~Wang, Some remarks on the midrange crossing constant, arXiv:1907.00368.
-\bibitem{H} P.~Hungerl\"ander, The $k$-page crossing number of the complete graph, 2026, doi:10.5281/zenodo.25621739.
+\bibitem{CSSW} \'E.~Czabarka, I.~Singgih, L.~A.~Sz\'ekely and Z.~Wang, Some remarks on the midrange crossing constant, \emph{Studia Sci. Math. Hungar.} 57 (2020), 187--192.
+\bibitem{H} P.~Hungerl\"ander, The $k$-page crossing number of the complete graph, version~10, December 27, 2026, doi:10.5281/zenodo.25677296.
+\bibitem{HW} Y.~Huang and Y.~Wang, The crossing number of $K_{5,n+1}\setminus e$, \emph{Appl. Math. Comput.} 376 (2020), 125075.
+\bibitem{KT} J.~Karl and G.~T\'oth, Crossing lemma for the odd-crossing number, \emph{Comput. Geom.} 108 (2023), 101901.
 \bibitem{LD} J.~Alper et al., Leiden Declaration on Artificial Intelligence and Mathematics, June 2026, arXiv:2609.35334.
 \bibitem{L} F.~T.~Leighton, \emph{Complexity Issues in VLSI}, MIT Press, 1983.
 \bibitem{LS} S.~Lepsveridze and O.~Sol\'e-Pi, On the geodesic midrange crossing constant, arXiv:2605.16700.
-\bibitem{OAI} OpenAI, The crossing number of complete bipartite graphs, September 23, 2026, \url{https://github.com/openai/math}.
-\bibitem{OAIn} OpenAI, The crossing number of complete graphs, September 23, 2026, \url{https://github.com/openai/math}.
+\bibitem{OAI} OpenAI, The crossing number of complete bipartite graphs, manuscript of September 23, 2026, published on October 6, 2026, \url{https://github.com/openai/math}.
+\bibitem{OAIn} OpenAI, The crossing number of complete graphs, manuscript of September 23, 2026, published on October 6, 2026, \url{https://github.com/openai/math}.
 \bibitem{PRTT} J.~Pach, R.~Radoi\v ci\'c, G.~Tardos and G.~T\'oth, Improving the crossing lemma by finding more crossings in sparse graphs, \emph{Discrete Comput. Geom.} 36 (2006), 527--552.
 \bibitem{PST} J.~Pach, J.~Spencer and G.~T\'oth, New bounds on crossing numbers, \emph{Discrete Comput. Geom.} 24 (2000), 623--644.
 \bibitem{PT} J.~Pach and G.~T\'oth, Graphs drawn with few crossings per edge, \emph{Combinatorica} 17 (1997), 427--439.
+\bibitem{Sd} A.~Sadhu, Crossing numbers of complete graphs with a matching or a Hamiltonian cycle removed, arXiv:2612.25517.
+\bibitem{Sa} G.~Salazar, The proof of the Harary--Hill conjecture: a detailed exposition and an extension to rotation systems, arXiv:2611.03515.
 \bibitem{SS} M.~Schaefer and D.~\v Stefankovi\v c, Crossing numbers of complete graphs: the independent odd crossing number, arXiv:2611.21516.
+\bibitem{SSF} M.~Sta\v s, M.~\v Svecov\'a and J.~Fortes, On the CF-connectedness of complete bipartite graphs with one edge removed, \emph{Mathematics} 14(16) (2026), 3006.
+\bibitem{ST} M.~Sta\v s and M.~Timkov\'a, The crossing number of $K_{5,n}$ without one edge, \emph{Commun. Comb. Optim.}, published online 2025, doi:10.22049/cco.2025.30549.2526.
 \bibitem{S} L.~A.~Sz\'ekely, Crossing numbers and hard Erd\H os problems in discrete geometry, \emph{Combin. Probab. Comput.} 6 (1997), 353--358.
+\bibitem{T} G.~T\'oth, Generalizations of the crossing lemma, in: Bolyai Soc. Math. Stud. 32, Springer, 2026, 385--411, arXiv:2509.14074.
+\bibitem{U1} A.~Uyar, The classical crossing lemma below 1/27: refined 5-plane density, marked-crossing replay, and random edge ordering, preprint, December 5, 2026, doi:10.5281/zenodo.24852157.
+\bibitem{U2} A.~Uyar, Crossing lemmas for independent odd crossings and graphs without short cycles, preprint, December 5, 2026, doi:10.5281/zenodo.24852165.
+\bibitem{YZLX} Y.~Yang, B.~Zheng, X.~Lin and X.~Xu, The crossing numbers of $K_{n,n}-nK_2$, $K_n\times P_2$, $K_n\times P_3$ and $K_n\times C_4$, arXiv:1211.4437.
 \end{thebibliography}
 \end{document}

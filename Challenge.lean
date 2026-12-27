@@ -119,4 +119,12 @@ theorem k_planar_edges {V E : Type} [Fintype V] [Fintype E] {G : Graph V E} (D :
     (Fintype.card E : ℝ) ≤ (3 * √3 / 2 * √(k + 1) + 3) * Fintype.card V := by
   sorry
 
+/-- The complete bipartite graph `K_{m,n}` without one edge, that is, a bipartite graph with `m n - 1` edges. The
+right-hand side is the Zarankiewicz number. -/
+theorem crossing_number_minus_edge {A B E : Type} [Fintype A] [Fintype B] [Fintype E] (G : Graph (A ⊕ B) E)
+    (hG : ∀ e, (G.src e).isLeft ≠ (G.dst e).isLeft) (m n : ℕ) (hA : Fintype.card A = m)
+    (hB : Fintype.card B = n) (hE : Fintype.card E + 1 = m * n) :
+    ordinaryCrossingNumber G + (m - 1) / 2 * ((n - 1) / 2) = m / 2 * ((m - 1) / 2) * (n / 2 * ((n - 1) / 2)) := by
+  sorry
+
 end CrossingLemma

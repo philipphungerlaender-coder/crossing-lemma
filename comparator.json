@@ -6,7 +6,8 @@
     "CrossingLemma.crossing_lemma_bipartite",
     "CrossingLemma.crossing_number_all",
     "CrossingLemma.crossing_lemma",
-    "CrossingLemma.k_planar_edges"
+    "CrossingLemma.k_planar_edges",
+    "CrossingLemma.crossing_number_minus_edge"
   ],
   "permitted_axioms": [
     "propext",
