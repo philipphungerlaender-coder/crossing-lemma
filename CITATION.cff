@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use these results, please cite the paper."
+title: "A crossing lemma with constant 2/27"
+type: article
+authors:
+  - family-names: Hungerländer
+    given-names: Philipp
+    orcid: "https://orcid.org/0000-0002-9596-1298"
+    affiliation: "University of Klagenfurt; Anexia Holding GmbH"
+doi: 10.5281/zenodo.25688183
+date-released: 2026-12-27
+version: "1"
+license: CC-BY-4.0
+keywords:
+  - crossing number
+  - crossing lemma
+  - bipartite graph
+  - k-planar graph
+  - Zarankiewicz
+  - Lean 4
+  - formal proof

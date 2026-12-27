@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "CrossingLemma",
+  "theorem_names": [
+    "CrossingLemma.crossing_number_bipartite",
+    "CrossingLemma.crossing_lemma_bipartite",
+    "CrossingLemma.crossing_number_all",
+    "CrossingLemma.crossing_lemma",
+    "CrossingLemma.k_planar_edges"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,287 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A crossing lemma with constant 2/27},pdfauthor={Philipp Hungerländer},pdfkeywords={crossing number, crossing lemma, bipartite graph, k-planar graph, Zarankiewicz, Lean 4, formal proof}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\file}[1]{\texttt{#1}}
+\DeclareMathOperator{\crn}{cr}\DeclareMathOperator{\rank}{rank}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{A crossing lemma with constant $\frac2{27}$}
+\author{Philipp Hungerländer\\[6pt]
+\normalsize Department of Mathematics, University of Klagenfurt, Austria\\
+\normalsize \texttt{philipp.hungerlaender@aau.at}\\[4pt]
+\normalsize Anexia Holding GmbH, Klagenfurt, Austria\\
+\normalsize \texttt{phungerlaender@anexia.com}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent We prove that every graph with $n$ vertices and $e\ge2n$ edges has crossing number at least $\frac2{27}\cdot\frac{(e-2n)^3}{n^2}-\frac e2$. So the constant in the crossing lemma is at least $\frac2{27}=\frac1{13.5}$. The best constant so far was $\frac1{27.3}$, and it is known that the constant must be smaller than $\frac8{9\pi^2}\approx\frac1{11.1}$. The bound follows from a family of inequalities for bipartite graphs that contains both Euler's bound and the Zarankiewicz conjecture. For bipartite graphs with $N$ vertices it gives the constant $\frac4{27}$, where the best constant so far was $\frac1{16.5}$. The proof is a variation of OpenAI's proof of the Zarankiewicz conjecture from September 2026. The results are proved formally in Lean~4.
+\end{abstract}
+
+\section{Introduction}
+All graphs in this paper are finite and simple. The crossing number $\crn(G)$ is the smallest number of crossings in a drawing of $G$ in the plane. The crossing lemma of Ajtai, Chv\'atal, Newborn and Szemer\'edi~\cite{ACNS} and Leighton~\cite{L} says that there is a constant $c>0$ with
+\[
+\crn(G)\ \ge\ c\,\frac{e^3}{n^2}
+\]
+for every graph with $n$ vertices and $e\ge4n$ edges. Table~\ref{tab} shows how $c$ has been improved for graphs with sufficiently many edges, that is, for $e\ge c'n$ with another constant~$c'$.
+\begin{table}[b]
+\centering
+\begin{tabular}{lll}
+\toprule
+$c$ & reference & $e\ge$\\
+\midrule
+$1/33.75\approx0.0296$ & Pach and T\'oth 1997 \cite{PT} & $7.5\,n$\\
+$1/31.1\approx0.0322$ & Pach, Radoi\v ci\'c, Tardos and T\'oth 2006 \cite{PRTT} & $6.44\,n$\\
+$1/29\approx0.0345$ & Ackerman 2019 \cite{A} & $6.95\,n$\\
+$1/27.48\approx0.0364$ & B\"ungener and Kaufmann 2025 \cite{BK} & $6.77\,n$\\
+$1/27.3\approx0.0366$ & B\"ungener, Franz, Kaufmann and Pfister 2026 \cite{BFKP} & $7.39\,n$\\
+$2/27\approx0.0741$ & Corollary~\ref{cub}, up to a term of lower order & $2\,n$\\
+\bottomrule
+\end{tabular}
+\caption{Constants in the crossing lemma.}\label{tab}
+\end{table}
+On the other hand, there are graphs with $n\ll e\ll n^2$ and only $\bigl(\frac8{9\pi^2}+o(1)\bigr)\frac{e^3}{n^2}$ crossings~\cite{PT,PRTT}, see also~\cite{CSSW}. Here $\frac8{9\pi^2}\approx0.0901$. (The number $\frac{16}{27\pi^2}\approx0.06$ in~\cite{PT} was corrected in~\cite{PRTT}.) Lepsveridze and Sol\'e-Pi~\cite{LS} recently showed that $\frac8{9\pi^2}$ is not the best possible constant either.
+
+We start with bipartite graphs.
+\begin{theorem}\label{bip}
+Let $G$ be a bipartite graph with classes of size $m$ and $n$ and with $e$ edges. For all integers $p,q\ge0$ with $p<m$ or $q<n$,
+\begin{equation}\label{main}
+\crn(G)\ \ge\ pq\,\bigl(e-(q+1)m-(p+1)n+(p+1)(q+1)\bigr).
+\end{equation}
+\end{theorem}
+For $p=q=1$ this is $\crn(G)\ge e-2(m+n)+4$, which follows from Euler's formula. For $G=K_{m,n}$ the right-hand side is $p(m-1-p)\,q(n-1-q)$, and $p=\lfloor\frac{m-1}2\rfloor$, $q=\lfloor\frac{n-1}2\rfloor$ give the Zarankiewicz number $\lfloor\frac m2\rfloor\lfloor\frac{m-1}2\rfloor\lfloor\frac n2\rfloor\lfloor\frac{n-1}2\rfloor$. So Theorem~\ref{bip} contains the Zarankiewicz conjecture, which was proved by OpenAI~\cite{OAI} in September 2026.
+
+If we choose $p$ and $q$ close to $\frac{e-m-n}{3n}$ and $\frac{e-m-n}{3m}$, we get a crossing lemma for bipartite graphs.
+\begin{corollary}\label{cubbip}
+Every bipartite graph with classes of size $m$ and $n$ and with $e\ge m+n$ edges satisfies
+\[
+\crn(G)\ \ge\ \frac{(e-m-n)^3}{27\,mn}-\frac{m^2+mn+n^2}{12\,mn}\,(e-m-n)-\frac{m+n}8 .
+\]
+\end{corollary}
+So a bipartite graph with $N$ vertices has at least $\bigl(\frac4{27}-o(1)\bigr)\frac{e^3}{N^2}$ crossings if $\frac em$ and $\frac en$ tend to infinity and $\frac mn$ and $\frac nm$ are bounded. The best constant so far was $\frac{1024}{16875}\approx\frac1{16.5}$~\cite{BP}.
+
+For an arbitrary graph we take a random partition of the vertices into two classes and apply Theorem~\ref{bip} to the edges between the classes.
+\begin{corollary}\label{gen}
+Let $G$ be a graph with $n$ vertices and $e$ edges. For all integers $p,q\ge0$ with $p+q<n$,
+\[
+\crn(G)\ \ge\ 2pq\,\bigl(e-(p+q+2)n+2(p+1)(q+1)\bigr).
+\]
+\end{corollary}
+For $G=K_n$ and $p=q\approx\frac n4$ the right-hand side is $\bigl(\frac1{64}+o(1)\bigr)n^4$, so the inequality is asymptotically sharp for complete graphs. With $p=q\approx\frac e{3n}$ we get the crossing lemma.
+\begin{corollary}\label{cub}
+Every graph with $n$ vertices and $e\ge2n$ edges satisfies
+\[
+\crn(G)\ \ge\ \frac2{27}\cdot\frac{(e-2n)^3}{n^2}-\frac e2 .
+\]
+\end{corollary}
+For $e\ge11.1\,n$ this is more than $\frac1{27.3}\cdot\frac{e^3}{n^2}$.
+
+The crossing lemma has many applications, and in some of them the constant matters. We give two examples. A graph is \emph{$k$-planar} if it has a drawing in which every edge has at most $k$ crossings.
+\begin{corollary}\label{kpl}
+Every $k$-planar graph with $n$ vertices has at most $\bigl(\frac{3\sqrt3}2\sqrt{k+1}+3\bigr)n$ edges.
+\end{corollary}
+So the number of edges is at most $(2.6\sqrt k+O(1))\,n$. The best bound for large $k$ so far was $3.7\sqrt k\,n$~\cite{BFKP}. If we connect all points of a slightly perturbed square grid that have at most a given distance, we get $k$-planar graphs with about $\frac\pi2\sqrt{\frac{3k}2}\,n\approx1.92\sqrt k\,n$ edges, see~\cite{PT,PRTT}.
+The second example is Sz\'ekely's proof~\cite{S} of the Szemer\'edi--Trotter theorem. With the new constant it shows that $m$ points and $n$ lines in the plane have at most
+\[
+\bigl(\tfrac{27}4\bigr)^{1/3}m^{2/3}n^{2/3}+O(m+n),\qquad\bigl(\tfrac{27}4\bigr)^{1/3}\approx1.89,
+\]
+incidences: the graph that connects consecutive points on every line has $e\ge I-n$ edges if there are $I$ incidences, and at most $\binom n2$ crossings.
+
+\paragraph{About the proof.}
+We follow OpenAI's proof of the Zarankiewicz conjecture~\cite{OAI}. It uses the signed intersections of the edges and a bilinear form on families of polynomials. The rank of this form is bounded in two ways, by the topology of the plane and by the number of crossings. We change four things. The vertices of one class may have arbitrary neighbourhoods. The degree~$q$ of the polynomials is a free parameter. The inequality for subspaces at the end is used with another free parameter~$p$. And there is a new short proof that the form is nondegenerate at every vertex, for every order of its edges (Lemma~\ref{order}). The topological part is quoted from~\cite{OAI} (Lemma~\ref{pair}).
+
+Theorem~\ref{bip} and all corollaries are proved formally in Lean, see Section~\ref{sec:lean}. The application to incidences and the remarks in Section~\ref{sec:rem} are not part of the formal proof.
+
+\section{Bipartite graphs}
+In this section we prove Theorem~\ref{bip}. Let $G$ be a bipartite graph with classes $A$ and $B$, $|A|=m$, $|B|=n$, and with the edge set~$E$, $|E|=e$. For $p=0$ or $q=0$ there is nothing to show, so let $p,q\ge1$. The inequality does not change if we exchange the two classes and $p$ and~$q$. So we may assume $q<n$.
+
+\subsection{Signed intersections}
+We take a drawing of $G$ with $\crn(G)$ crossings. As usual, we may assume that the edges are polygonal arcs, that edges with a common endpoint do not cross, and that no three edges cross in the same point. We orient every edge from $A$ to~$B$. For two edges $f,g$ without a common endpoint let $J(f,g)$ be the number of their crossings, counted with signs: a crossing counts $+1$ if $g$ crosses $f$ from the right to the left, and $-1$ otherwise. At every vertex $v$ we choose a gap between two consecutive edges. If we go around $v$ counterclockwise and start in this gap, we get a linear order of the edges at~$v$. If $f$ and $g$ have the common endpoint~$v$, let $J(f,g)=\frac12$ if $f$ comes before $g$ in this order and $J(f,g)=-\frac12$ if $g$ comes before~$f$. Finally let $J(f,f)=0$.
+
+A \emph{cycle} is a function $z:E\to\R$ such that the sum of $z(f)$ over all edges $f$ at $v$ is $0$ for every vertex~$v$.
+\begin{lemma}[Cycle pairing \cite{OAI}]\label{pair}
+For any two cycles $z$ and $z'$ we have $\sum_{f,g\in E}J(f,g)\,z(f)\,z'(g)=0$.
+\end{lemma}
+The reason is that two closed curves in the plane that cross at finitely many points have the same number of positive and negative crossings. If two cycles of the graph have common vertices or edges, we can move one of them a little, and the values $\pm\frac12$ are the average over the two directions in which we can move it at a common vertex.
+
+\subsection{Families of polynomials}
+Let $x_b$ for $b\in B$ be distinct real numbers, and let $\Pi$ be the space of all real polynomials in one variable of degree less than~$q$. Let $W$ be the space of all families $w=(w_f)_{f\in E}$ of polynomials $w_f\in\Pi$ with
+\begin{equation}\label{mom}
+\sum_{b:\,ab\in E}x_b^c\,w_{ab}=0\qquad\text{for all $a\in A$ and $0\le c\le q$.}
+\end{equation}
+Then $W=\bigoplus_{a\in A}W_a$, where $W_a$ consists of all $w\in W$ with $w_f=0$ for all edges $f$ that do not contain~$a$. If $a$ has degree $d(a)$, then $W_a$ is defined by $q+1$ linear conditions with values in $\Pi$ for $d(a)$ polynomials. So
+\begin{equation}\label{dimWa}
+\delta_a:=\dim W_a\ \ge\ q\,(d(a)-q-1),\qquad\sum_{a\in A}\delta_a\ \ge\ q\,\bigl(e-(q+1)m\bigr).
+\end{equation}
+We consider the bilinear form
+\[
+M(w,w')=\sum_{ab,\,a'b'\in E}J(ab,a'b')\,(x_b-x_{b'})\,w_{ab}(x_{b'})\,w'_{a'b'}(x_b)
+\]
+on~$W$, and we write $M(w)$ for the linear functional $w'\mapsto M(w,w')$ on~$W$.
+\begin{lemma}\label{rank}
+The rank of $M$ is at most $2q(n-q-1)$.
+\end{lemma}
+\begin{proof}
+Let $K$ be the space of all $w\in W$ with $\sum_{a:\,ab\in E}w_{ab}=0$ for all $b\in B$. First we show that $M(w,w')=0$ for $w,w'\in K$. The factor $(x_b-x_{b'})\,w_{ab}(x_{b'})\,w'_{a'b'}(x_b)$ is a sum of terms $\pm z(ab)\,z'(a'b')$, where $z(ab)$ is the product of $x_b^c$ for some $c\le q$ and the coefficient of some $v^i$ in $w_{ab}(v)$, and $z'(a'b')$ is defined in the same way with~$w'$. By~\eqref{mom} the sum of $z$ over the edges at a vertex $a\in A$ is~$0$, and by the definition of $K$ the same holds for every $b\in B$, because $x_b^c$ is a constant factor there. So $z$ and $z'$ are cycles, and Lemma~\ref{pair} gives $M(w,w')=0$.
+
+Hence $M$ maps $K$ into the space of all functionals on $W$ that vanish on~$K$. This space has the dimension $\dim W-\dim K$, so $\rank M\le2(\dim W-\dim K)$. The linear map that sends $w$ to the family $\bigl(\sum_aw_{ab}\bigr)_{b\in B}$ has the kernel~$K$. By~\eqref{mom} all families $(v_b)_{b\in B}$ in its image satisfy $\sum_{b\in B}x_b^c\,v_b=0$ for $0\le c\le q$. Since $q<n$, these $q+1$ conditions are independent, and the space of these families has the dimension $q(n-q-1)$.
+\end{proof}
+
+For $a,a'\in A$ let $M_{aa'}$ be the restriction of $M$ to $W_a\times W_{a'}$.
+\begin{lemma}\label{order}
+If $w\in W_a$ and $M_{aa}(w,w')=0$ for all $w'\in W_a$, then $w=0$.
+\end{lemma}
+\begin{proof}
+Let $x_1,\dots,x_d$ be the numbers $x_b$ of the neighbours of $a$, in the order of the edges at~$a$. This need not be the order of the numbers. We write $w_j$ instead of $w_{ab}$ if $x_j=x_b$. The conditions~\eqref{mom} are now $\sum_jx_j^c\,w_j=0$ for $0\le c\le q$, so $\sum_jF(x_j)\,w_j=0$ for every polynomial $F$ of degree at most~$q$. If $d\le q+1$, then with $F(v)=\prod_{j\ne i}(v-x_j)$ we get $w_i=0$ for all~$i$, so $W_a=0$. Let $d\ge q+2$.
+
+For every $j$ the sum of $(x_j-x_l)\,w_j(x_l)\,w'_l(x_j)$ over all $l$ is~$0$, because $(x_j-v)\,w_j(v)$ has degree at most~$q$. If we add half of all these sums to $M_{aa}(w,w')$, we get
+\[
+M_{aa}(w,w')=\sum_{j<l}(x_j-x_l)\,w_j(x_l)\,w'_l(x_j)=\sum_{l=1}^d\varphi_l(w'_l),\qquad\varphi_l(h)=\sum_{j<l}(x_j-x_l)\,w_j(x_l)\,h(x_j) .
+\]
+The $\varphi_l$ are linear functionals on~$\Pi$. By assumption $\sum_l\varphi_l(w'_l)=0$ whenever $\sum_lx_l^c\,w'_l=0$ for $0\le c\le q$. So there are functionals $g_0,\dots,g_q$ on $\Pi$ with $\varphi_l=\sum_{c=0}^qx_l^c\,g_c$ for all~$l$. For $1\le l\le d+1$ and $h\in\Pi$ let
+\[
+R_l(u,h)=\sum_{j<l}(x_j-u)\,w_j(u)\,h(x_j)-\sum_{c=0}^qu^c\,g_c(h).
+\]
+This is a polynomial of degree at most $q$ in~$u$, and it is linear in~$h$. By the choice of the $g_c$ we have $R_l(x_l,h)=0$ for $1\le l\le d$. Moreover
+\begin{equation}\label{step}
+R_{l+1}(u,h)-R_l(u,h)=(x_l-u)\,w_l(u)\,h(x_l),
+\end{equation}
+and $R_{d+1}=R_1$, because $(v-u)\,h(v)$ has degree at most $q$ in~$v$. So we may read the indices modulo~$d$.
+
+We claim that $R_l=0$ for all~$l$. For an index $s$ let
+\[
+H_s(v)=\prod_{j=1}^{q-1}(v-x_{s+j})\ \in\ \Pi .
+\]
+By~\eqref{step} the polynomials $R_{s+1}(\cdot,H_s),R_{s+2}(\cdot,H_s),\dots,R_{s+q}(\cdot,H_s)$ are equal. So this polynomial vanishes at $x_{s+1},\dots,x_{s+q}$. It also vanishes at $x_s$, since $R_{s+1}(x_s,h)=R_s(x_s,h)=0$ by~\eqref{step}. These are $q+1\le d$ different zeros, and the degree is at most~$q$. Hence $R_l(\cdot,H_s)=0$ for $s<l\le s+q$.
+
+Now fix~$l$. For $0\le i<q$ the zeros of $H_{l-q+i}$ are $x_{l-q+i+1},\dots,x_{l+i-1}$. So $H_{l-q+i}$ vanishes at $x_l,\dots,x_{l+i-1}$, but not at $x_{l+i}$. This shows that the $q$ polynomials $H_{l-q},\dots,H_{l-1}$ are linearly independent, and they are a basis of~$\Pi$. Therefore $R_l(\cdot,h)=0$ for all $h\in\Pi$. This proves the claim, and \eqref{step} with $h=1$ gives $w_l=0$ for all~$l$.
+\end{proof}
+For $a\ne a'$ let $c(a,a')$ be the number of pairs of an edge at $a$ and an edge at $a'$ that cross. Then
+\begin{equation}\label{off}
+\rank M_{aa'}\ \le\ c(a,a').
+\end{equation}
+For a proof consider the terms of $M(w,w')$ with $w\in W_a$ and $w'\in W_{a'}$. If $b=b'$, the term is~$0$. If $b\ne b'$, then $ab$ and $a'b'$ have no common endpoint, so the term is $0$ unless they cross. Every other term is the product of a linear function of $w$ and a linear function of~$w'$.
+
+\subsection{An inequality for subspaces}
+\begin{lemma}\label{sub}
+Let $T$ be a real vector space of dimension $t$, and let $U_1,\dots,U_m,V_1,\dots,V_m$ be subspaces of $T$ with $U_i\cap V_i=0$ for all~$i$. For every integer $p\ge0$ we have
+\[
+\sum_{i,j=1}^m\dim(U_i\cap V_j)\ \le\ (m-2p-1)\sum_{i=1}^m\dim U_i+p(p+1)\,t .
+\]
+\end{lemma}
+This is a slightly more precise form of the subspace inequality in~\cite{OAI}, where the bound is $\lfloor\frac{m^2}4\rfloor\,t$. The proof is the same up to the last step. We give it for completeness.
+\begin{proof}
+Let $\tau_1,\dots,\tau_m,\tau$ be distinct real numbers. For a subspace $Z$ of $T$ and $k\ge0$ let $P_k(Z)$ be the space of all polynomials $f$ in one variable with coefficients in $Z$ that have degree less than $k$ and satisfy $f(\tau_i)\in U_i$ for all~$i$. Let $r_h(Z)=\dim P_{h+1}(Z)-\dim P_h(Z)$. By interpolation, $P_m(Z)$ is isomorphic to $\bigoplus_i(U_i\cap Z)$, so
+\begin{equation}\label{inter}
+\sum_{h=0}^{m-1}r_h(Z)=\sum_{i=1}^m\dim(U_i\cap Z) .
+\end{equation}
+Let $E_k=\{f(\tau):f\in P_k(T)\}$ and $\ell_h=\dim E_{h+1}-\dim E_h$. The kernel of the evaluation at $\tau$ on $P_{h+1}(T)$ is $(v-\tau)P_h(T)$, so $\dim E_{h+1}=r_h(T)=\ell_0+\dots+\ell_h$.
+
+\emph{Claim.} $\sum_jr_h(V_j)\le\sum_{i=0}^hi\,\ell_i$ for $0\le h<m$. To see this, choose polynomials $f_1,\dots,f_N\in P_{h+1}(T)$, $N=r_h(T)$, such that the $f_s(\tau)$ are a basis of $E_{h+1}$ and exactly $\ell_i$ of the $f_s$ have been chosen in $P_{i+1}(T)$ to extend a basis of $E_i$ to a basis of~$E_{i+1}$. Then their degrees are at most $0,\dots,0,1,\dots,1,\dots,h$, where $i$ occurs $\ell_i$ times. Let $\Delta$ be an $N\times N$ minor of the matrix of coordinates of $f_1,\dots,f_N$ with $\Delta(\tau)\ne0$. This is a polynomial of degree at most $\sum_ii\,\ell_i$. It remains to show that it has a zero of order at least $r_h(V_j)$ at every~$\tau_j$. For this it suffices that the space $\{f(\tau_j):f\in P_{h+1}(T)\}$ has dimension at most $N-r_h(V_j)$, that is, that the kernel $(v-\tau_j)P'(T)$ of this evaluation has dimension at least $\dim P_h(T)+r_h(V_j)$. Here $P'(Z)$ is defined like $P_h(Z)$, but without the condition at~$\tau_j$. The space $P_h(T)$ is the kernel of the map $P'(T)\to T/U_j$, $f\mapsto f(\tau_j)+U_j$. Since $U_j\cap V_j=0$, the image of this map has at least the dimension of $\{f(\tau_j):f\in P'(V_j)\}$. This dimension is $\dim P'(V_j)-\dim P_h(V_j)$, because $f(\tau_j)\in U_j$ is equivalent to $f(\tau_j)=0$ for polynomials with coefficients in~$V_j$. For the same reason $P_{h+1}(V_j)=(v-\tau_j)P'(V_j)$. So the dimension is $r_h(V_j)$, and the claim is proved.
+
+By~\eqref{inter} and the claim,
+\[
+\sum_{i,j}\dim(U_i\cap V_j)=\sum_{h=0}^{m-1}\sum_jr_h(V_j)\le\sum_{h=0}^{m-1}\sum_{i=0}^hi\,\ell_i=\sum_{i=0}^{m-1}i(m-i)\,\ell_i ,
+\]
+and in the same way $\sum_i\dim U_i=\sum_{h=0}^{m-1}r_h(T)=\sum_{i=0}^{m-1}(m-i)\,\ell_i$. We also have $\sum_{i=0}^{m-1}\ell_i=\dim E_m\le t$. For every integer $\mu$ we have $(\mu-p)(\mu-p-1)\ge0$, that is, $\mu(m-\mu)\le(m-2p-1)\mu+p(p+1)$. We use this for $\mu=m-i$, multiply by $\ell_i$ and add.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{bip}}
+Let $T=\{M(w):w\in W\}$, a space of functionals on~$W$. By Lemma~\ref{rank} its dimension $t$ is at most $2q(n-q-1)$. For $a\in A$ let
+\[
+U_a=\{M(w):w\in W_a\},\qquad V_a=\{\varphi\in T:\varphi(w')=0\text{ for all }w'\in W_a\} .
+\]
+By Lemma~\ref{order} we have $\dim U_a=\delta_a$ and $U_a\cap V_a=0$. For $a\ne a'$ the space $U_a\cap V_{a'}$ contains $M(w)$ for all $w\in W_a$ with $M_{aa'}(w,\cdot)=0$. By~\eqref{off} its dimension is at least $\delta_a-c(a,a')$. So Lemma~\ref{sub} gives
+\[
+(m-1)\sum_{a\in A}\delta_a-\sum_{a\ne a'}c(a,a')\ \le\ (m-2p-1)\sum_{a\in A}\delta_a+p(p+1)\,t .
+\]
+In the sum of all $c(a,a')$ every pair of crossing edges is counted twice, so this sum is at most $2\crn(G)$. We use \eqref{dimWa} and $t\le2q(n-q-1)$ and get
+\[
+\crn(G)\ \ge\ p\sum_{a\in A}\delta_a-\frac{p(p+1)}2\,t\ \ge\ pq\,\bigl(e-(q+1)m\bigr)-p(p+1)\,q(n-q-1) .
+\]
+This is~\eqref{main}.\qed
+
+\begin{proof}[Proof of Corollary~\ref{cubbip}]
+Let $e'=e-m-n$, and let $p$ and $q$ be integers with $pn=\frac{e'}3+\alpha$ and $qm=\frac{e'}3+\beta$, where $|\alpha|\le\frac n2$ and $|\beta|\le\frac m2$. Then $p,q\ge0$, and $p<m$ because of $e'<mn$. Theorem~\ref{bip} gives
+\[
+\crn(G)\ \ge\ pq\,(e'-qm-pn)\ =\ \frac1{mn}\Bigl(\frac{e'^3}{27}-\frac{e'}3\bigl(\alpha^2+\alpha\beta+\beta^2\bigr)-\alpha\beta(\alpha+\beta)\Bigr) ,
+\]
+and the claim follows from the bounds for $\alpha$ and~$\beta$.
+\end{proof}
+
+\section{All graphs}
+\begin{proof}[Proof of Corollary~\ref{gen}]
+Take a drawing of $G$ with $\crn(G)$ crossings in which edges with a common endpoint do not cross. We put every vertex into the class $A$ or $B$ independently with probability~$\frac12$. An edge joins the two classes with probability~$\frac12$. The two edges of a crossing have four different endpoints, so both of them join the two classes with probability~$\frac14$. For every outcome we have $|A|>p$ or $|B|>q$, because $p+q<n$. So Theorem~\ref{bip} holds for the graph of all edges between $A$ and $B$, and the expected values satisfy
+\[
+\tfrac14\crn(G)\ \ge\ pq\Bigl(\tfrac e2-(q+1)\tfrac n2-(p+1)\tfrac n2+(p+1)(q+1)\Bigr).\qedhere
+\]
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{cub}]
+Let $y=\frac en-2\ge0$, and let $p=q$ be the integer with $p=\frac y3+\delta$ and $-\frac12<\delta\le\frac12$. Since $e\le\frac{n(n-1)}2$, we have $2p<n$. Corollary~\ref{gen} gives
+\[
+\crn(G)\ \ge\ 2p^2\,\bigl(e-(2p+2)n\bigr)=2p^2n\,(y-2p)=2n\Bigl(\bigl(\tfrac y3\bigr)^3-y\,\delta^2-2\delta^3\Bigr)\ \ge\ n\Bigl(\frac{2y^3}{27}-\frac y2-\frac12\Bigr),
+\]
+and $n\bigl(\frac y2+\frac12\bigr)=\frac{e-n}2\le\frac e2$.
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{kpl}]
+Let $e=(u+2)n$ and $s=\frac{3\sqrt3}2\sqrt{k+1}$, and suppose $u>s+1$. In a drawing with at most $k$ crossings on every edge there are at most $\frac{ke}2$ crossings, so Corollary~\ref{cub} gives $\frac2{27}u^3n\le\frac{(k+1)e}2$, that is, $u^3\le s^2(u+2)$. But for $u>s+1$ we have $u^3-s^2u=u(u-s)(u+s)>2s^2$.
+\end{proof}
+
+\section{Remarks}\label{sec:rem}
+\begin{enumerate}[leftmargin=*]
+\item Pach, Spencer and T\'oth~\cite{PST} proved that the smallest crossing number of a graph with $n$ vertices and $e$ edges is $(\kappa+o(1))\frac{e^3}{n^2}$ for $n\ll e\ll n^2$, with a constant $\kappa$ that is called the midrange crossing constant. So now we know
+\[
+0.0740<\tfrac2{27}\ \le\ \kappa\ <\ \tfrac8{9\pi^2}<0.0901 .
+\]
+The upper bound is from~\cite{LS}, the best lower bound so far was $\frac{648}{17689}\approx\frac1{27.3}$~\cite{BFKP}.
+\item The corresponding constant $\kappa'$ for bipartite graphs with $n$ vertices also exists~\cite{CRSW}. The random partition in the proof of Corollary~\ref{gen} turns a graph with $e$ edges and $c$ crossings into a bipartite graph with about $\frac e2$ edges and at most about $\frac c4$ crossings. So $\kappa'\le2\kappa$, and with Theorem~\ref{bip} we get $\frac4{27}\le\kappa'\le2\kappa$. We do not know whether $\kappa'=2\kappa$.
+\item The proof of Theorem~\ref{bip} uses only the number of pairs of edges without a common endpoint for which $J$ is not~$0$, for a drawing in which edges with a common endpoint do not cross. So the bounds also hold if we count the pairs of edges that cross instead of the crossings. If we replace $\R$ by an infinite field of characteristic~$2$ and $J$ by the parity of the number of crossings (and by $1$ or $0$ for two edges with a common endpoint, depending on their order), then the same proof gives the bounds for the number of pairs of edges that cross an odd number of times. Here two edges with a common endpoint may cross an even number of times. If they may cross arbitrarily, we do not know whether the bounds hold for arbitrary graphs. If crossings of edges with a common endpoint are allowed but not counted, the best constant in the crossing lemma so far is much smaller, see~\cite{AT}. For $K_{m,n}$ and $K_n$ Schaefer and \v Stefankovi\v c~\cite{SS} extended OpenAI's proofs to the independent odd crossing number, which is the smallest of these versions.
+\item All our calculations agree with the stronger inequality
+\begin{equation}\label{conj}
+\crn(G)\ \ge\ \binom r2\Bigl(e-(r+1)n+\binom{r+2}2\Bigr)\qquad\bigl(2\le r\le\tfrac{n-1}2\bigr)
+\end{equation}
+for every graph with $n$ vertices and $e$ edges. For $r=2$ this is Euler's bound $e-3n+6$, and for $K_n$ and $r=\lfloor\frac{n-1}2\rfloor$ it is the Harary--Hill number, which was also proved by OpenAI~\cite{OAIn}. For drawings on two pages \eqref{conj} is proved in~\cite{H}. It gives the same constant $\frac2{27}$, but smaller terms of lower order.
+\end{enumerate}
+
+\section{The formal proof}\label{sec:lean}
+Theorem~\ref{bip} and all corollaries are proved in Lean~4 with the library Mathlib. The definitions of a graph, a drawing and the crossing number are the ones in OpenAI's formal proof~\cite{OAIn} for complete graphs: an edge is an injective continuous path between its endpoints that avoids all other vertices, two edges cross properly and only finitely often, no three edges cross in the same point, and the crossing number is the minimum of the number of crossing points over all such drawings. From the same source we use that there is an optimal drawing with polygonal edges in which edges with a common endpoint do not cross, the cycle pairing (Lemma~\ref{pair}) for an arbitrary graph, and the main step of the proof of Lemma~\ref{sub}. The other parts are new, about $2000$ lines. In Lean the inequality is proved for the edges between a set $S$ of vertices and its complement in an arbitrary graph, and then added over all sets~$S$.
+
+The file \file{Challenge.lean} contains all definitions and the five statements. The proof uses only the three standard axioms of Lean. The program \file{comparator} confirms that the definitions and statements agree with \file{Challenge.lean}, and the proof was checked by the kernel of Lean and by the two independent kernels nanoda and con-ron. The project is available at \url{https://github.com/philipphungerlaender-coder/crossing-lemma}.
+
+\section*{Tool and computational resource disclosure}
+This section follows the recommendation of the Leiden Declaration on Artificial Intelligence and Mathematics~\cite{LD}.
+
+\paragraph{Use of AI.} This work is the result of a cooperation between the author and a large language model, Claude (Anthropic), with Claude Opus~5.6 at the effort level Max. The author chose the research direction and decided on the steps of the work. The model was used substantially in all parts, that is, for the mathematical arguments, the formal proof, the literature search and the text. The starting point is the proof that was published by OpenAI~\cite{OAI}.
+
+\paragraph{Status of verification.} Theorem~\ref{bip} and all corollaries are proved formally in Lean~4. What remains to be checked by a human is that the definitions and statements in \file{Challenge.lean} describe the intended objects. The author has read them, with explanations by the model, and confirmed this. He has not yet checked the written proofs. The model has compared the statements about earlier work with the sources; of \cite{AT} it has seen only excerpts. The author assumes responsibility for all content.
+
+\paragraph{Software and resources.} Lean~4.34.1 with Mathlib, on virtual machines with two processor cores and 8~GB of memory each. Compiling the project takes about seven minutes.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{2pt}
+\bibitem{A} E.~Ackerman, On topological graphs with at most four crossings per edge, \emph{Comput. Geom.} 85 (2019), 101574.
+\bibitem{ACNS} M.~Ajtai, V.~Chv\'atal, M.~M.~Newborn and E.~Szemer\'edi, Crossing-free subgraphs, \emph{Ann. Discrete Math.} 12 (1982), 9--12.
+\bibitem{AT} N.~Alm\'asi and G.~T\'oth, Improvement of the Crossing Lemma for independent crossings, arXiv:2612.35945.
+\bibitem{BFKP} A.~B\"ungener, J.~Franz, M.~Kaufmann and M.~Pfister, A first view on the density of 5-planar graphs, \emph{34th International Symposium on Graph Drawing and Network Visualization (GD 2026)}, LIPIcs 396, 33:1--33:17.
+\bibitem{BK} A.~B\"ungener and M.~Kaufmann, Improving the crossing lemma by characterizing dense 2-planar and 3-planar graphs, \emph{J. Graph Algorithms Appl.} 29(3) (2025), 143--174.
+\bibitem{BP} A.~B\"ungener and M.~Pfister, On the edge density of bipartite 3-planar and bipartite gap-planar graphs, \emph{GD 2024}, LIPIcs 320, 28:1--28:21.
+\bibitem{CRSW} \'E.~Czabarka, J.~Reiswig, L.~A.~Sz\'ekely and Z.~Wang, Midrange crossing constants for graphs classes, arXiv:1811.08071.
+\bibitem{CSSW} \'E.~Czabarka, I.~Singgih, L.~A.~Sz\'ekely and Z.~Wang, Some remarks on the midrange crossing constant, arXiv:1907.00368.
+\bibitem{H} P.~Hungerl\"ander, The $k$-page crossing number of the complete graph, 2026, doi:10.5281/zenodo.25621739.
+\bibitem{LD} J.~Alper et al., Leiden Declaration on Artificial Intelligence and Mathematics, June 2026, arXiv:2609.35334.
+\bibitem{L} F.~T.~Leighton, \emph{Complexity Issues in VLSI}, MIT Press, 1983.
+\bibitem{LS} S.~Lepsveridze and O.~Sol\'e-Pi, On the geodesic midrange crossing constant, arXiv:2605.16700.
+\bibitem{OAI} OpenAI, The crossing number of complete bipartite graphs, September 23, 2026, \url{https://github.com/openai/math}.
+\bibitem{OAIn} OpenAI, The crossing number of complete graphs, September 23, 2026, \url{https://github.com/openai/math}.
+\bibitem{PRTT} J.~Pach, R.~Radoi\v ci\'c, G.~Tardos and G.~T\'oth, Improving the crossing lemma by finding more crossings in sparse graphs, \emph{Discrete Comput. Geom.} 36 (2006), 527--552.
+\bibitem{PST} J.~Pach, J.~Spencer and G.~T\'oth, New bounds on crossing numbers, \emph{Discrete Comput. Geom.} 24 (2000), 623--644.
+\bibitem{PT} J.~Pach and G.~T\'oth, Graphs drawn with few crossings per edge, \emph{Combinatorica} 17 (1997), 427--439.
+\bibitem{SS} M.~Schaefer and D.~\v Stefankovi\v c, Crossing numbers of complete graphs: the independent odd crossing number, arXiv:2611.21516.
+\bibitem{S} L.~A.~Sz\'ekely, Crossing numbers and hard Erd\H os problems in discrete geometry, \emph{Combin. Probab. Comput.} 6 (1997), 353--358.
+\end{thebibliography}
+\end{document}
