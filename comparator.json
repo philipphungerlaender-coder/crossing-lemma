@@ -15,7 +15,8 @@
     "CrossingLemma.crossing_number_minus_edge",
     "CrossingLemma.planar_crossing_number_lower",
     "CrossingLemma.planar_crossing_lemma",
-    "CrossingLemma.planar_crossing_number_bipartite"
+    "CrossingLemma.planar_crossing_number_bipartite",
+    "CrossingLemma.planar_crossing_lemma_bipartite"
   ],
   "permitted_axioms": [
     "propext",

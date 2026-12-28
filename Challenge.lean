@@ -209,4 +209,11 @@ theorem planar_crossing_number_bipartite {A B E : Type} [Fintype A] [Fintype B] 
         k * ((p + 1) * (q + 1))) ≤ planarCrossingNumber G k := by
   sorry
 
+/-- The crossing lemma for bipartite graphs with `N` vertices on `k` planes. -/
+theorem planar_crossing_lemma_bipartite {A B E : Type} [Fintype A] [Fintype B] [Fintype E] (G : Graph (A ⊕ B) E)
+    (hG : ∀ e, (G.src e).isLeft ≠ (G.dst e).isLeft) (k : ℕ) (hk : 0 < k) {N e : ℝ}
+    (hN : N = Fintype.card A + Fintype.card B) (he : e = Fintype.card E) :
+    (e - 2 * k * N) * (2 * e - k * N) ^ 2 / (27 * k ^ 2 * N ^ 2) ≤ planarCrossingNumber G k := by
+  sorry
+
 end CrossingLemma

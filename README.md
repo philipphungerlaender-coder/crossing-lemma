@@ -3,7 +3,7 @@
 [![Lean proof](https://github.com/philipphungerlaender-coder/crossing-lemma/actions/workflows/verify.yml/badge.svg)](https://github.com/philipphungerlaender-coder/crossing-lemma/actions/workflows/verify.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25688183.svg)](https://doi.org/10.5281/zenodo.25688183)
 
-**Status: proved.** The fourteen theorems on this page have a complete proof in Lean 4. The proofs use only the three standard axioms of Lean, and [comparator](https://github.com/leanprover/comparator) confirms that they show exactly the statements in [`Challenge.lean`](Challenge.lean).
+**Status: proved.** The fifteen theorems on this page have a complete proof in Lean 4. The proofs use only the three standard axioms of Lean, and [comparator](https://github.com/leanprover/comparator) confirms that they show exactly the statements in [`Challenge.lean`](Challenge.lean).
 
 The crossing number cr(G) is the smallest number of crossings in a drawing of the graph G in the plane. The crossing lemma (Ajtai, Chvátal, Newborn and Szemerédi 1982, Leighton 1983) says that cr(G) ≥ c · e³/n² for every graph with n vertices and e ≥ 4n edges, with a constant c > 0. The best earlier constants were 1/27.3 for e ≥ 7.39n (Büngener, Franz, Kaufmann and Pfister 2026) and, in a [preprint](https://doi.org/10.5281/zenodo.24852157) of December 2026, 1/26.42 for e ≥ 463n (Uyar). It is known that c must be smaller than 8/(9π²) ≈ 1/11.1 if e/n → ∞ and e/n² → 0.
 
@@ -39,7 +39,7 @@ So for bipartite graphs and every c ≥ 2 the crossing lemma holds with the cons
 
 > r(r − 1)/2 · (e − k(r + 1)n + k(r + 2)(r + 1)/2)
 
-crossings. For e ≥ 3kn there are at least e(e − 3kn)(2e − 3kn)/(27k²n²) crossings. There is an analogous bound for bipartite graphs.
+crossings. For e ≥ 3kn there are at least e(e − 3kn)(2e − 3kn)/(27k²n²) crossings. There is an analogous bound for bipartite graphs. It shows that for every bipartite graph with N vertices and e edges there are at least (e − 2kN)(2e − kN)²/(27k²N²) crossings.
 
 **Albertson's conjecture.** Every graph with chromatic number c ≥ 18 has crossing number at least
 
@@ -68,7 +68,7 @@ lake build
 
 On two processor cores `lake build` takes about seven minutes, with up to 3.5 GB of memory for a process. The library uses Lean 4.34.1 and Mathlib.
 
-To trust the results, it is enough to read `Challenge.lean`: about 70 lines of definitions, followed by the fourteen statements and three short definitions for drawings on several planes. The full check with comparator (Linux only) is in [`verify.yml`](.github/workflows/verify.yml). It builds the proof in a sandbox, compares all definitions and statements with `Challenge.lean`, checks the axioms, and checks the proof with the kernel of Lean and with the two independent kernels nanoda and con-ron. It runs after every change of this repository.
+To trust the results, it is enough to read `Challenge.lean`: about 70 lines of definitions, followed by the fifteen statements and three short definitions for drawings on several planes. The full check with comparator (Linux only) is in [`verify.yml`](.github/workflows/verify.yml). It builds the proof in a sandbox, compares all definitions and statements with `Challenge.lean`, checks the axioms, and checks the proof with the kernel of Lean and with the two independent kernels nanoda and con-ron. It runs after every change of this repository.
 
 | Theorem in [`Challenge.lean`](Challenge.lean) (namespace `CrossingLemma`) | Paper |
 |---|---|
@@ -78,7 +78,7 @@ To trust the results, it is enough to read `Challenge.lean`: about 70 lines of d
 | `crossing_lemma_bipartite`, `crossing_lemma_bipartite_constant`, `crossing_lemma_bipartite_classes` | Corollary 4 |
 | `crossing_number_minus_edge` | Corollary 5 |
 | `k_planar_edges`, `k_planar_bipartite_edges` | Corollary 6 |
-| `planar_crossing_number_lower`, `planar_crossing_lemma`, `planar_crossing_number_bipartite` | Corollary 13 |
+| `planar_crossing_number_lower`, `planar_crossing_lemma`, `planar_crossing_number_bipartite`, `planar_crossing_lemma_bipartite` | Corollary 13 |
 | `albertson` | Corollary 14 |
 
 A graph has a finite set of vertices and a finite set of edges, without loops and multiple edges. In a drawing the vertices are different points of the plane, and every edge is an injective continuous path between its endpoints that contains no other vertex. The interiors of two edges have only finitely many common points, the edges cross properly in each of them, and no three edges cross in the same point. The crossing number is the smallest number of crossing points over all these drawings. These are the definitions from OpenAI's formal proof for complete graphs. The statements about earlier work on this page are not part of the formal proof.
@@ -108,12 +108,12 @@ New compared to OpenAI's proofs are the space Λ for arbitrary graphs, the bound
 | Conclusion for all graphs | Theorem 1 | `Form.count`, `crossing_number_all` | `CrossingLemma/Count.lean`, `AllGraphs.lean` |
 | Bipartite graphs, the same steps | Theorem 3 | `Grid.zero_count`, …, `Grid.count`, `crossing_number_bipartite` | `CrossingLemma/Grid.lean`, `GridCorner.lean`, `GridKernel.lean`, `GridCount.lean`, `Bipartite.lean` |
 | The corollaries | Section 4 | see the table above | `CrossingLemma/Constants.lean`, `BipartiteConstants.lean` |
-| Several planes | Section 5 | `planar_crossing_number_lower` and the two theorems after it | `CrossingLemma/Planes.lean` |
+| Several planes | Section 5 | `planar_crossing_number_lower` and the two theorems after it, `planar_crossing_lemma_bipartite` | `CrossingLemma/Planes.lean`, `PlanesBipartite.lean` |
 | Albertson's conjecture for c ≥ 18: degrees, missing edges, conclusion | Section 6 | `le_degree`, `card_missing_le`, `albertson` | `CrossingLemma/Chromatic.lean` |
 | The inequality behind the remark on Dirac's theorem | Section 6 | `crossing_number_critical` | `CrossingLemma/Albertson.lean` |
 | K_{m,n} without one edge | Section 7 | `crossing_number_le`, `crossing_number_minus_edge` | `CrossingLemma/Sharp.lean`, drawing of K_{m,n} from `OAI/…/Crossing/BalancedAxisDrawing.lean` |
 
-The files in `CrossingLemma/` are new (about 5300 lines). The 290 files in `OAI/` are unchanged copies from [openai/math](https://github.com/openai/math), see [`NOTICE`](NOTICE). They contain the definitions, the drawings with polygonal edges, the cycle pairing and the drawing of K_{m,n}.
+The files in `CrossingLemma/` are new (about 5400 lines). The 290 files in `OAI/` are unchanged copies from [openai/math](https://github.com/openai/math), see [`NOTICE`](NOTICE). They contain the definitions, the drawings with polygonal edges, the cycle pairing and the drawing of K_{m,n}.
 
 ## Open
 
@@ -122,6 +122,7 @@ The files in `CrossingLemma/` are new (about 5300 lines). The 290 files in `OAI/
 
 ## Changes
 
+- After version 3: the crossing lemma for bipartite graphs on several planes (`planar_crossing_lemma_bipartite`) is added. In the next version of the paper it is part of Corollary 13.
 - Version 3 (28 December 2026): a new theorem for all graphs, which answers the open question in versions 1 and 2 and contains the Harary–Hill conjecture; a new and shorter proof, also for bipartite graphs; better bounds in the crossing lemma and for graphs with few crossings on every edge; new consequences for drawings on several planes and for Albertson's conjecture. The crossing number of K_{m,n} without one edge is no longer claimed as new, because Sadhu announced a preprint about it. Comparisons with earlier work are corrected.
 - Version 2 (27 December 2026): the comparison with earlier work is corrected, the preprints of Uyar are taken into account; the crossing number of K_{m,n} without one edge is added.
 - Version 1 (27 December 2026)
