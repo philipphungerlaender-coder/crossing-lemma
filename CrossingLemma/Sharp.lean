@@ -1,4 +1,4 @@
-import CrossingLemma.Consequences
+import CrossingLemma.Bipartite
 import OAI.Combinatorics.Crossing.AxisCrossingOrder
 
 /-! The crossing number of a complete bipartite graph without one edge. The drawing is the one of Zarankiewicz;

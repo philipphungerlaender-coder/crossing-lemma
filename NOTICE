@@ -7,7 +7,7 @@ This repository contains files from the repository openai/math
 (https://github.com/openai/math, commit 0364b3e06d1c3b91010358658966a9ae79491f15),
 which are also licensed under the Apache License, Version 2.0:
 
-- The 305 Lean files in the directory OAI/ are unchanged copies of the files with
+- The 290 Lean files in the directory OAI/ are unchanged copies of the files with
   the same names in the directory lean/OAI/ of that repository.
 - The definitions in Challenge.lean are copied from
   OAI/Combinatorics/CompleteCrossing/Drawing.lean, without its import of

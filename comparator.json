@@ -2,12 +2,20 @@
   "challenge_module": "Challenge",
   "solution_module": "CrossingLemma",
   "theorem_names": [
-    "CrossingLemma.crossing_number_bipartite",
-    "CrossingLemma.crossing_lemma_bipartite",
     "CrossingLemma.crossing_number_all",
     "CrossingLemma.crossing_lemma",
+    "CrossingLemma.crossing_lemma_constant",
     "CrossingLemma.k_planar_edges",
-    "CrossingLemma.crossing_number_minus_edge"
+    "CrossingLemma.albertson",
+    "CrossingLemma.crossing_number_bipartite",
+    "CrossingLemma.crossing_lemma_bipartite",
+    "CrossingLemma.crossing_lemma_bipartite_constant",
+    "CrossingLemma.crossing_lemma_bipartite_classes",
+    "CrossingLemma.k_planar_bipartite_edges",
+    "CrossingLemma.crossing_number_minus_edge",
+    "CrossingLemma.planar_crossing_number_lower",
+    "CrossingLemma.planar_crossing_lemma",
+    "CrossingLemma.planar_crossing_number_bipartite"
   ],
   "permitted_axioms": [
     "propext",
