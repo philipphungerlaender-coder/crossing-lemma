@@ -1,11 +1,12 @@
 # A crossing lemma with constant 2/27
 
 [![Lean proof](https://github.com/philipphungerlaender-coder/crossing-lemma/actions/workflows/verify.yml/badge.svg)](https://github.com/philipphungerlaender-coder/crossing-lemma/actions/workflows/verify.yml)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.44886-b31b1b.svg)](https://arxiv.org/abs/2612.44886)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25688183.svg)](https://doi.org/10.5281/zenodo.25688183)
 
 **Status: proved.** The fifteen theorems on this page have a complete proof in Lean 4. The proofs use only the three standard axioms of Lean, and [comparator](https://github.com/leanprover/comparator) confirms that they show exactly the statements in [`Challenge.lean`](Challenge.lean).
 
-The crossing number cr(G) is the smallest number of crossings in a drawing of the graph G in the plane. The crossing lemma (Ajtai, Chvátal, Newborn and Szemerédi 1982, Leighton 1983) says that cr(G) ≥ c · e³/n² for every graph with n vertices and e ≥ 4n edges, with a constant c > 0. The best earlier constants were 1/27.3 for e ≥ 7.39n (Büngener, Franz, Kaufmann and Pfister 2026) and, in a [preprint](https://doi.org/10.5281/zenodo.24852157) of December 2026, 1/26.42 for e ≥ 463n (Uyar). It is known that c must be smaller than 8/(9π²) ≈ 1/11.1 if e/n → ∞ and e/n² → 0.
+The crossing number cr(G) is the smallest number of crossings in a drawing of the graph G in the plane. The crossing lemma (Ajtai, Chvátal, Newborn and Szemerédi 1982, Leighton 1983) says that cr(G) ≥ c · e³/n² for every graph with n vertices and e ≥ 4n edges, with a constant c > 0. The best earlier constants were 1/27.3 for e ≥ 7.39n (Büngener, Franz, Kaufmann and Pfister 2026) and, in a [preprint](https://doi.org/10.5281/zenodo.24852157) of December 2026, 1/26.98 for e ≥ 7.37n and 1/26.42 for e ≥ 463n (Uyar). It is known that c cannot be larger than 8/(9π²) ≈ 1/11.1 if e/n → ∞ and e/n² → 0.
 
 ## Results
 
@@ -45,15 +46,15 @@ crossings. For e ≥ 3kn there are at least e(e − 3kn)(2e − 3kn)/(27k²n²) 
 
 > ¼ ⌊c/2⌋ ⌊(c − 1)/2⌋ ⌊(c − 2)/2⌋ ⌊(c − 3)/2⌋.
 
-This is the number of crossings in the known drawings of the complete graph K_c. So it proves Albertson's conjecture for c ≥ 18: a graph has at least as many crossings as the complete graph with the same chromatic number. For c ≤ 18 this was known (Ackerman 2019), and there is another proof for all c in a [preprint](https://arxiv.org/abs/2609.01682) of Sadhu from September 2026.
+This is the number of crossings in the known drawings of the complete graph K_c. So it proves Albertson's conjecture for c ≥ 18: a graph has at least as many crossings as the complete graph with the same chromatic number. For c ≤ 18 this was known (Oporowski and Zhao 2009, Albertson, Cranston and Fox 2009, Barát and Tóth 2010, Ackerman 2019), and there is another proof for all c in a [preprint](https://arxiv.org/abs/2609.01682) of Sadhu from September 2026. With a theorem of Dirac the same method works for all c ≥ 9 (Proposition 15 in the paper). The last step of that proof is formalized, the theorem of Dirac is only cited.
 
 **Complete bipartite graphs without one edge.** For all m, n ≥ 1 the crossing number of K_{m,n} without one edge is
 
 > ⌊m/2⌋ ⌊(m − 1)/2⌋ ⌊n/2⌋ ⌊(n − 1)/2⌋ − ⌊(m − 1)/2⌋ ⌊(n − 1)/2⌋.
 
-This was conjectured by Chia and Lee in 2015. In October 2026 Sadhu announced a [preprint](https://doi.org/10.13140/RG.2.2.30591.44965) on the same question. It was not available to us.
+This was conjectured by Chia and Lee in 2015. The result has been in this repository since December 27, 2026 (version 2). In October 2026 Sadhu announced a [preprint](https://doi.org/10.13140/RG.2.2.30591.44965) on the same question, which was not available to us, and a [preprint](https://doi.org/10.5281/zenodo.25711915) of Chen of December 28, 2026 contains a different proof.
 
-The paper is in [`paper/`](paper/crossing-lemma.pdf). It also contains a consequence for incidences of points and lines, which is not part of the formal proof.
+The paper is in [`paper/`](paper/crossing-lemma.pdf). It is the same version as [arXiv:2612.44886](https://arxiv.org/abs/2612.44886). It also contains a consequence for incidences of points and lines and other remarks that are not part of the formal proof; they are listed at the end of Section 1.
 
 ## Check it yourself
 
@@ -110,7 +111,7 @@ New compared to OpenAI's proofs are the space Λ for arbitrary graphs, the bound
 | The corollaries | Section 4 | see the table above | `CrossingLemma/Constants.lean`, `BipartiteConstants.lean` |
 | Several planes | Section 5 | `planar_crossing_number_lower` and the two theorems after it, `planar_crossing_lemma_bipartite` | `CrossingLemma/Planes.lean`, `PlanesBipartite.lean` |
 | Albertson's conjecture for c ≥ 18: degrees, missing edges, conclusion | Section 6 | `le_degree`, `card_missing_le`, `albertson` | `CrossingLemma/Chromatic.lean` |
-| The inequality behind the remark on Dirac's theorem | Section 6 | `crossing_number_critical` | `CrossingLemma/Albertson.lean` |
+| The last step of the proof of Proposition 15 | Section 6 | `crossing_number_critical` | `CrossingLemma/Albertson.lean` |
 | K_{m,n} without one edge | Section 7 | `crossing_number_le`, `crossing_number_minus_edge` | `CrossingLemma/Sharp.lean`, drawing of K_{m,n} from `OAI/…/Crossing/BalancedAxisDrawing.lean` |
 
 The files in `CrossingLemma/` are new (about 5400 lines). The 290 files in `OAI/` are unchanged copies from [openai/math](https://github.com/openai/math), see [`NOTICE`](NOTICE). They contain the definitions, the drawings with polygonal edges, the cycle pairing and the drawing of K_{m,n}.
@@ -119,21 +120,24 @@ The files in `CrossingLemma/` are new (about 5400 lines). The 290 files in `OAI/
 
 - What is the best possible constant if e/n → ∞ and e/n² → 0? It lies between 2/27 ≈ 0.0741 and 8/(9π²) ≈ 0.0901.
 - For bipartite graphs it lies between 4/27 ≈ 0.148 and 16/(9π²) ≈ 0.180. Is it twice the constant for all graphs?
+- Do the inequalities also hold for the independent odd crossing number, where edges with a common endpoint may cross arbitrarily? A [preprint](https://github.com/GhoulRabbit/independent-odd-crossing-lemmas) of Nie of December 28, 2026 extends the method to this case and proves them for r ≤ 4 and for min{p, q} ≤ 3.
 
 ## Changes
 
-- After version 3: the crossing lemma for bipartite graphs on several planes (`planar_crossing_lemma_bipartite`) is added. In the next version of the paper it is part of Corollary 13.
+- Version 4 (29 December 2026), the version on [arXiv](https://arxiv.org/abs/2612.44886): the crossing lemma for bipartite graphs on several planes is added (`planar_crossing_lemma_bipartite`, Corollary 13), and Albertson's conjecture for c ≥ 9 with a theorem of Dirac (Proposition 15). The paper begins the proof with an example, and some steps are explained in more detail. Comparisons with earlier and very recent work are corrected or added (Uyar, Nie, Chen), and the sections on the use of AI are rewritten. All other statements are unchanged.
 - Version 3 (28 December 2026): a new theorem for all graphs, which answers the open question in versions 1 and 2 and contains the Harary–Hill conjecture; a new and shorter proof, also for bipartite graphs; better bounds in the crossing lemma and for graphs with few crossings on every edge; new consequences for drawings on several planes and for Albertson's conjecture. The crossing number of K_{m,n} without one edge is no longer claimed as new, because Sadhu announced a preprint about it. Comparisons with earlier work are corrected.
 - Version 2 (27 December 2026): the comparison with earlier work is corrected, the preprints of Uyar are taken into account; the crossing number of K_{m,n} without one edge is added.
 - Version 1 (27 December 2026)
 
 ## Citation
 
-> P. Hungerländer, *A crossing lemma with constant 2/27*, Zenodo, 2026, https://doi.org/10.5281/zenodo.25688183
+> P. Hungerländer, *A crossing lemma with constant 2/27*, arXiv:2612.44886, 2026, https://arxiv.org/abs/2612.44886
+
+All versions with the Lean project are archived at https://doi.org/10.5281/zenodo.25688183.
 
 ## Use of AI
 
-This work is the result of a cooperation between the author and a large language model, Claude (Anthropic), with Claude Opus 5.6 at the effort level Max. The author chose the research direction and decided on the steps of the work. The model was used substantially in all parts, that is, for the mathematical arguments, the formal proof, the literature search and the text. In separate sessions other models checked earlier versions and drafts of this version: Claude Fable 5.2 (Anthropic), GPT-6.3 Astra (OpenAI) and Gemini 4 Neon (Google). The starting points are the proofs that were published by OpenAI. See the section "Tool and computational resource disclosure" of the paper.
+The author initiated and directed this work, and he decided which questions were pursued and which results are in the paper. The large language model Claude Opus 5.6 (Anthropic) developed most of the mathematical arguments, wrote the new parts of the Lean proof, searched the literature and drafted the text. The other arguments come mainly from the proofs that were published by OpenAI. In separate sessions other models checked earlier versions and drafts: Claude Fable 5.2 (Anthropic), GPT-6.3 Astra (OpenAI) and Gemini 4 Neon (Google). The author assumes responsibility for all content. Details are in the section "Tool and computational resource disclosure" of the paper.
 
 ## License
 
